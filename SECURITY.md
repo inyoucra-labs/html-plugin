@@ -19,7 +19,7 @@ HTML插件 的书签代码和写进文件的运行脚本，会在用户自己的
 
 ## 支持的版本
 
-只对最新版本提供安全修复。请始终使用 [安装页](https://lengyangyang.github.io/html-plugin/) 上的最新书签，并可按 README「校验书签代码」核对 SHA-256。
+只对最新版本提供安全修复。请始终使用 [安装页](https://inyoucra-labs.github.io/html-plugin/) 上的最新书签，并可按 README「校验书签代码」核对 SHA-256。
 
 ## 设计上的安全边界
 

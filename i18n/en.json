@@ -3,7 +3,7 @@
   "title": "HTML Plugin · Keep HTML data inside the file",
   "mob": "Please open this page on a <b>computer</b> to install: mobile browsers have no bookmarks bar. Converted files open fine on phones.",
   "name": "HTML Plugin",
-  "langHref": "https://lengyangyang.github.io/html-plugin/",
+  "langHref": "https://inyoucra-labs.github.io/html-plugin/",
   "langCode": "zh",
   "langLabel": "中文",
   "h1": "Make HTML work like a PPT or PDF: <span class=\"l2\">the data travels with the file.</span><span class=\"s\">Switch devices, share it, nothing is lost.</span>",
@@ -147,7 +147,7 @@
     ]
   ],
   "brNote": "Converted files need no plugin: they open with their data in Chrome, Edge and Safari.",
-  "made": "Made by <a href=\"https://inyoucra.com\" target=\"_blank\" rel=\"noopener\">INYOUCRA</a> · <a href=\"https://github.com/lengyangyang/html-plugin\" target=\"_blank\" rel=\"noopener\">Open source (MIT)</a>",
+  "made": "Made by <a href=\"https://inyoucra.com\" target=\"_blank\" rel=\"noopener\">INYOUCRA</a> · <a href=\"https://github.com/inyoucra-labs/html-plugin\" target=\"_blank\" rel=\"noopener\">Open source (MIT)</a>",
   "sumLabel": "Bookmark code SHA-256:",
   "sumAnchor": "verify-the-bookmark",
   "sumHow": "How to verify"

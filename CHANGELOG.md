@@ -2,9 +2,10 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [未发布] / Unreleased
+## [1.1.2] - 2026-12-18
 
 ### 变更 / Changed
+- 项目搬到新的 GitHub 用户名：仓库 <https://github.com/inyoucra-labs/html-plugin>，安装页 <https://inyoucra-labs.github.io/html-plugin/>。旧的仓库地址会自动跳转，旧的安装页地址已失效；v1.1.1 及更早版本文件里写的仍是旧地址，功能不受影响。
 - 示例和演示动图由记账本改为待办清单（`examples/todo.html`）。旧的示例地址 `examples/ledger*.html` 仍可打开，内容同新示例。
 
 ## [1.1.1] - 2026-12-17
@@ -24,7 +25,7 @@
 ## [1.1.0] - 2026-12-17
 
 ### 新增 / Added
-- 英文安装页 <https://lengyangyang.github.io/html-plugin/en/>，中英文页面可互相切换；安装页文字改由 `i18n/` 管理。
+- 英文安装页 <https://inyoucra-labs.github.io/html-plugin/en/>，中英文页面可互相切换；安装页文字改由 `i18n/` 管理。
 - 示例：示例记账本原文件和已转换好的版本，安装页和 README 都可直接打开。
 - README 演示动图 `docs/demo.png`，由 `tools/make_demo.py` 在浏览器里真实运行录制。
 - 版本号：转换弹窗右上角、保存按钮悬停提示显示版本；文件 `hp-data` 新增可选字段 `gen` 记录生成它的版本；`__hp.info().plugin`。
@@ -49,6 +50,7 @@
 - `IndexedDB` 支持 `Date`、`Blob`、`File`、`ArrayBuffer`、类型化数组、`Map`、`Set`、`BigInt` 等值。
 - 安装页（拖拽或复制书签代码两种方式）、文件格式说明 `hp/1`、Chromium + WebKit 端到端测试（31 项）。
 
-[1.1.1]: https://github.com/lengyangyang/html-plugin/releases/tag/v1.1.1
-[1.1.0]: https://github.com/lengyangyang/html-plugin/releases/tag/v1.1.0
-[1.0.0]: https://github.com/lengyangyang/html-plugin/releases/tag/v1.0.0
+[1.1.2]: https://github.com/inyoucra-labs/html-plugin/releases/tag/v1.1.2
+[1.1.1]: https://github.com/inyoucra-labs/html-plugin/releases/tag/v1.1.1
+[1.1.0]: https://github.com/inyoucra-labs/html-plugin/releases/tag/v1.1.0
+[1.0.0]: https://github.com/inyoucra-labs/html-plugin/releases/tag/v1.0.0

@@ -1,10 +1,10 @@
-// HTML插件 / HTML Plugin v1.1.1 · MIT License · © 2026 INYOUCRA · https://github.com/lengyangyang/html-plugin
+// HTML插件 / HTML Plugin v1.1.2 · MIT License · © 2026 INYOUCRA · https://github.com/inyoucra-labs/html-plugin
 (function () {
 'use strict';
 var W = window, D = document;
 if (W.__hp || W.__hpLib) return;
 var SPEC = 'hp/1';
-var VER = '1.1.1';
+var VER = '1.1.2';
 var OP = Object.prototype.hasOwnProperty;
 function has(o, k) { return OP.call(o, k); }
 function clone(x) { return JSON.parse(JSON.stringify(x)); }

@@ -1,12 +1,12 @@
 # HTML插件
 
-[![test](https://github.com/lengyangyang/html-plugin/actions/workflows/test.yml/badge.svg)](https://github.com/lengyangyang/html-plugin/actions/workflows/test.yml) [![release](https://img.shields.io/github/v/release/lengyangyang/html-plugin)](https://github.com/lengyangyang/html-plugin/releases/latest) [![license](https://img.shields.io/badge/license-MIT-2fbf9b)](LICENSE)
+[![test](https://github.com/inyoucra-labs/html-plugin/actions/workflows/test.yml/badge.svg)](https://github.com/inyoucra-labs/html-plugin/actions/workflows/test.yml) [![release](https://img.shields.io/github/v/release/inyoucra-labs/html-plugin)](https://github.com/inyoucra-labs/html-plugin/releases/latest) [![license](https://img.shields.io/badge/license-MIT-2fbf9b)](LICENSE)
 
 **让 HTML 像 PPT 或 PDF 一样，数据跟着文件走，支持换设备、转发使用。**
 
 由 [INYOUCRA](https://inyoucra.com) 出品 · MIT 开源 · 纯本地运行，数据不上传 · 当前版本 [v1.1.1](CHANGELOG.md)
 
-👉 **安装页：<https://lengyangyang.github.io/html-plugin/>** · [English install page](https://lengyangyang.github.io/html-plugin/en/)
+👉 **安装页：<https://inyoucra-labs.github.io/html-plugin/>** · [English install page](https://inyoucra-labs.github.io/html-plugin/en/)
 
 [English](#english) below.
 
@@ -29,7 +29,7 @@
 
 ## 怎么用
 
-1. **安装（只做一次）**：打开[安装页](https://lengyangyang.github.io/html-plugin/)，把「HTML插件」按钮拖到浏览器书签栏；拖不进去可以点「复制书签代码」手动添加。
+1. **安装（只做一次）**：打开[安装页](https://inyoucra-labs.github.io/html-plugin/)，把「HTML插件」按钮拖到浏览器书签栏；拖不进去可以点「复制书签代码」手动添加。
 2. **转换（每个文件一次）**：
    1. 用浏览器打开平时在用、数据都在的那个 HTML；
    2. 点书签栏上的「HTML插件」，勾选要带走的数据；
@@ -39,8 +39,8 @@
 
 ## 先用示例试一试
 
-- [示例待办清单（原文件）](https://lengyangyang.github.io/html-plugin/examples/todo.html)：一个普通的 HTML，加几条待办，再用插件转换。
-- [已转换好的示例](https://lengyangyang.github.io/html-plugin/examples/todo-converted.html)：里面已有数据，下载后换个浏览器打开也还在。
+- [示例待办清单（原文件）](https://inyoucra-labs.github.io/html-plugin/examples/todo.html)：一个普通的 HTML，加几条待办，再用插件转换。
+- [已转换好的示例](https://inyoucra-labs.github.io/html-plugin/examples/todo-converted.html)：里面已有数据，下载后换个浏览器打开也还在。
 
 ## 支持的浏览器
 
@@ -78,7 +78,7 @@ Chrome、Edge、Safari 已在电脑上真机走完整流程（安装 → 转换 
 书签代码会在你打开的页面上运行，所以每个版本都公布它的 SHA-256。安装页底部显示的值、发布页的 `SHA256SUMS`、仓库里 `dist/SHA256SUMS` 三处应当一致：
 
 ```bash
-curl -sL https://github.com/lengyangyang/html-plugin/releases/latest/download/bookmarklet.txt | shasum -a 256
+curl -sL https://github.com/inyoucra-labs/html-plugin/releases/latest/download/bookmarklet.txt | shasum -a 256
 ```
 
 手动添加书签时，可以先把复制到的代码存成 `bookmarklet.txt` 再算一次，结果相同就说明代码没有被改过。
@@ -122,7 +122,7 @@ python3 tests/test_safety.py   # 27 项：复制品、另存为、禁用存储�
 
 ## 反馈与参与
 
-- 问题和建议：[Issues](https://github.com/lengyangyang/html-plugin/issues/new/choose)
+- 问题和建议：[Issues](https://github.com/inyoucra-labs/html-plugin/issues/new/choose)
 - 参与开发：[CONTRIBUTING.md](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md)
 - 安全漏洞：请按 [SECURITY.md](SECURITY.md) 私下报告
 - 更新记录：[CHANGELOG.md](CHANGELOG.md)
@@ -141,7 +141,7 @@ python3 tests/test_safety.py   # 27 项：复制品、另存为、禁用存储�
 
 Made by [INYOUCRA](https://inyoucra.com) · MIT licensed · runs entirely on your machine, nothing is uploaded.
 
-**Install page: <https://lengyangyang.github.io/html-plugin/en/>** · Try the [example to-do list](https://lengyangyang.github.io/html-plugin/examples/todo.html) or the [already converted one](https://lengyangyang.github.io/html-plugin/examples/todo-converted.html).
+**Install page: <https://inyoucra-labs.github.io/html-plugin/en/>** · Try the [example to-do list](https://inyoucra-labs.github.io/html-plugin/examples/todo.html) or the [already converted one](https://inyoucra-labs.github.io/html-plugin/examples/todo-converted.html).
 
 **Why.** HTML pages (often AI-generated) are great for slides, tables and trackers, but whatever you type into them lives in the browser's `localStorage` / `IndexedDB`, not in the file. Open the file on another computer, in another browser, or send it to a colleague, and the data is gone.
 
@@ -157,10 +157,10 @@ Made by [INYOUCRA](https://inyoucra.com) · MIT licensed · runs entirely on you
 **Build:** `python3 build.py` (standard library only). **Tests:** Playwright, see above.
 
 <a id="verify-the-bookmark"></a>**Verify the bookmark.** Each release publishes the SHA-256 of the bookmark code; the install page footer, the release `SHA256SUMS` and `dist/SHA256SUMS` must match:
-`curl -sL https://github.com/lengyangyang/html-plugin/releases/latest/download/bookmarklet.txt | shasum -a 256`
+`curl -sL https://github.com/inyoucra-labs/html-plugin/releases/latest/download/bookmarklet.txt | shasum -a 256`
 
 **Version.** Shown in the convert dialog and in the Save button tooltip; `hp-data.gen` records which version wrote a file. A converted file keeps the runtime it was converted with and keeps working. To upgrade an old file, open it and click the (updated) bookmark: it offers to download an upgraded file with all data, including unsaved changes.
 
 **Safety.** Copies of a file at different paths are kept apart and never save into each other. On websites nothing is checked by default in the converter, and keys that look like sign-in data are never checked by default, because checked data travels with the file. If the browser blocks storage, saving keeps the database data already in the file.
 
-**Feedback:** [Issues](https://github.com/lengyangyang/html-plugin/issues/new/choose) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+**Feedback:** [Issues](https://github.com/inyoucra-labs/html-plugin/issues/new/choose) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)

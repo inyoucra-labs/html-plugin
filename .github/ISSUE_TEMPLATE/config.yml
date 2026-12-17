@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: 安全漏洞 / Security vulnerability
-    url: https://github.com/lengyangyang/html-plugin/security/advisories/new
+    url: https://github.com/inyoucra-labs/html-plugin/security/advisories/new
     about: 请私下报告，不要公开 / Please report privately
   - name: 安装页 / Install page
-    url: https://lengyangyang.github.io/html-plugin/
+    url: https://inyoucra-labs.github.io/html-plugin/
     about: 安装 HTML插件 / Install HTML Plugin

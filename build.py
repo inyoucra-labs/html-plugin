@@ -8,7 +8,7 @@ import base64, gzip, hashlib, html, json, pathlib, struct, sys, zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC, DIST, DOCS = ROOT / "src", ROOT / "dist", ROOT / "docs"
-SITE = "https://lengyangyang.github.io/html-plugin/"
+SITE = "https://inyoucra-labs.github.io/html-plugin/"
 
 
 def squeeze(js: str) -> str:
@@ -101,7 +101,7 @@ def main():
     ver = (ROOT / "VERSION").read_text("utf-8").strip()
     rt = squeeze((SRC / "runtime.js").read_text("utf-8")).replace("__HP_VERSION__", ver)
     # kept in every converted file, so anyone reading its source can tell what this script is
-    rt = f"// HTML插件 / HTML Plugin v{ver} · MIT License · © 2026 INYOUCRA · https://github.com/lengyangyang/html-plugin\n" + rt
+    rt = f"// HTML插件 / HTML Plugin v{ver} · MIT License · © 2026 INYOUCRA · https://github.com/inyoucra-labs/html-plugin\n" + rt
     check_embeddable(rt, "runtime.js")
     conv = squeeze((SRC / "converter.js").read_text("utf-8")).replace("__HP_VERSION__", ver)
     if "__RUNTIME_SRC__" not in conv:

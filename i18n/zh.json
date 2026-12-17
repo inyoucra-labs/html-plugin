@@ -3,7 +3,7 @@
   "title": "HTML插件 · 让 HTML 数据跟着文件走",
   "mob": "请在<b>电脑</b>上打开这个页面安装，手机浏览器没有书签栏。转换好的文件在手机上可以正常打开。",
   "name": "HTML插件",
-  "langHref": "https://lengyangyang.github.io/html-plugin/en/",
+  "langHref": "https://inyoucra-labs.github.io/html-plugin/en/",
   "langCode": "en",
   "langLabel": "English",
   "h1": "让 HTML 像PPT或 PDF 一样，<span class=\"l2\">数据跟着文件走，</span><span class=\"s\">支持换设备、转发使用。</span>",
@@ -46,7 +46,7 @@
     ["手机浏览器", "no", "不能安装", "手机没有书签栏，请在电脑上转换", "可以打开查看，保存未实测"]
   ],
   "brNote": "转换好的文件不用装插件，在 Chrome、Edge、Safari 打开都能看到数据。",
-  "made": "由 <a href=\"https://inyoucra.com\" target=\"_blank\" rel=\"noopener\">INYOUCRA</a> 出品 · <a href=\"https://github.com/lengyangyang/html-plugin\" target=\"_blank\" rel=\"noopener\">开源代码（MIT）</a>",
+  "made": "由 <a href=\"https://inyoucra.com\" target=\"_blank\" rel=\"noopener\">INYOUCRA</a> 出品 · <a href=\"https://github.com/inyoucra-labs/html-plugin\" target=\"_blank\" rel=\"noopener\">开源代码（MIT）</a>",
   "sumLabel": "书签代码 SHA-256：",
   "sumAnchor": "校验书签代码",
   "sumHow": "如何校验"

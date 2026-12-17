@@ -4,7 +4,7 @@
 
 ## 提问题和建议
 
-- **bug**：在 [Issues](https://github.com/lengyangyang/html-plugin/issues/new/choose) 选「问题反馈」，写清浏览器、操作步骤和看到的结果。能附一个可以复现的最小 HTML 文件最好（请先删掉里面的私人数据）。
+- **bug**：在 [Issues](https://github.com/inyoucra-labs/html-plugin/issues/new/choose) 选「问题反馈」，写清浏览器、操作步骤和看到的结果。能附一个可以复现的最小 HTML 文件最好（请先删掉里面的私人数据）。
 - **新功能**：选「功能建议」，说说你遇到的场景。
 - **安全漏洞**：请不要公开发，按 [SECURITY.md](SECURITY.md) 私下报告。
 
