@@ -117,7 +117,7 @@ python3 tests/test_ledger.py   # 8 项
 ## 反馈与参与
 
 - 问题和建议：[Issues](https://github.com/lengyangyang/html-plugin/issues/new/choose)
-- 参与开发：[CONTRIBUTING.md](CONTRIBUTING.md)
+- 参与开发：[CONTRIBUTING.md](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md)
 - 安全漏洞：请按 [SECURITY.md](SECURITY.md) 私下报告
 - 更新记录：[CHANGELOG.md](CHANGELOG.md)
 
@@ -155,4 +155,4 @@ Made by [INYOUCRA](https://inyoucra.com) · MIT licensed · runs entirely on you
 
 **Version.** Shown in the convert dialog and in the Save button tooltip; `hp-data.gen` records which version wrote a file. A converted file keeps the runtime it was converted with; new releases do not replace it, and old files keep working.
 
-**Feedback:** [Issues](https://github.com/lengyangyang/html-plugin/issues/new/choose) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+**Feedback:** [Issues](https://github.com/lengyangyang/html-plugin/issues/new/choose) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
