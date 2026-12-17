@@ -37,13 +37,13 @@
 
 | 浏览器 | 安装插件 | 保存方式 |
 |---|---|---|
-| Chrome（电脑） | 支持 | 可直接覆盖原文件，之后自动保存 |
-| Edge（电脑） | 支持 | 同上 |
-| Safari（Mac） | 支持 | 每次下载一份新文件，用它替换旧的 |
+| Chrome（电脑） | ✅ 已真机实测 | 可直接覆盖原文件，之后自动保存 |
+| Edge（电脑） | ✅ 已真机实测 | 同上 |
+| Safari（Mac） | ✅ 已真机实测 | 每次下载一份新文件，用它替换旧的 |
 | Firefox（电脑） | 未实测 | 每次下载一份新文件 |
 | 手机浏览器 | 不能安装（没有书签栏） | 可以打开查看，保存未实测 |
 
-转换好的文件不用装插件，在 Chrome、Edge、Safari 打开都能看到数据。
+Chrome、Edge、Safari 已在电脑上真机走完整流程（安装 → 转换 → 保存 → 换浏览器打开），另有 Chromium + WebKit 自动化测试 31 项。转换好的文件不用装插件，在这三个浏览器打开都能看到数据。
 
 ## 原理
 
@@ -119,7 +119,7 @@ Made by [INYOUCRA](https://inyoucra.com) · MIT licensed · runs entirely on you
 
 **How it works.** The converter writes the page's current storage, its original source and a ~21 KB runtime into the new file. When the file opens, the runtime runs first and serves the embedded data to the page through `localStorage` / `IndexedDB`; Save rebuilds the file from the original source plus the current data. See [docs/FORMAT.md](docs/FORMAT.md).
 
-**Tested** with automated end-to-end runs on Chromium and WebKit. Firefox and mobile browsers are not tested yet.
+**Tested** by hand end to end on desktop Chrome, Edge and Safari, plus 31 automated end-to-end checks on Chromium and WebKit. Firefox and mobile browsers are not tested yet.
 
 **Build:** `python3 build.py` (standard library only). **Tests:** Playwright, see above.
 
