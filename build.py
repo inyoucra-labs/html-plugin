@@ -4,7 +4,7 @@
 dist/   hp-runtime.js, bookmarklet.js, bookmarklet.txt, install.html (中文), install.en.html, SHA256SUMS
 docs/   index.html, en/index.html, examples/ — the GitHub Pages site
 """
-import base64, gzip, hashlib, html, json, pathlib, sys
+import base64, gzip, hashlib, html, json, pathlib, struct, sys, zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC, DIST, DOCS = ROOT / "src", ROOT / "dist", ROOT / "docs"
@@ -73,7 +73,11 @@ def render_page(tpl: str, t: dict, fill: dict) -> str:
 
 # ---------- pre-converted example (same layout as runtime.js assemble()) ----------
 def convert_file(src: str, runtime: str, data: dict) -> str:
-    gz = gzip.compress(src.encode("utf-8"), compresslevel=9, mtime=0)
+    raw = src.encode("utf-8")
+    co = zlib.compressobj(9, zlib.DEFLATED, -15)
+    # fixed header (mtime 0, OS byte 255): gzip.compress() writes a different OS byte on different Python versions
+    gz = (b"\x1f\x8b\x08\x00\x00\x00\x00\x00\x02\xff" + co.compress(raw) + co.flush()
+          + struct.pack("<II", zlib.crc32(raw) & 0xffffffff, len(raw) & 0xffffffff))
     blob = "gz:" + base64.b64encode(gz).decode("ascii")
     j = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     blk = ('<!--hp:begin--><meta charset="utf-8">'
