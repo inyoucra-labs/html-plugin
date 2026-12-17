@@ -1,0 +1,49 @@
+name: 问题反馈 / Bug report
+description: 插件或转换后的文件没有按预期工作 / Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！**发现安全漏洞请不要在这里提交**，请按 SECURITY.md 私下报告。
+        Thanks! **Do not report security issues here**; see SECURITY.md.
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 出问题的环节 / Where
+      options:
+        - 安装书签 / Installing the bookmark
+        - 转换（点书签生成新文件）/ Converting
+        - 打开转换后的文件 / Opening a converted file
+        - 保存 / Saving
+        - 其他 / Other
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: 浏览器和版本 / Browser and version
+      placeholder: 例如 Chrome 131 (Mac) / e.g. Safari 18
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 操作步骤 / Steps
+      placeholder: |
+        1. 打开 …
+        2. 点 …
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 期望的结果和实际看到的结果 / Expected vs. actual
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充 / Extra
+      description: 截图、控制台报错、可以复现问题的最小 HTML 文件（请先删掉私人数据） / Screenshots, console errors, a minimal HTML file (remove private data first)

@@ -2,7 +2,7 @@
 
 **让 HTML 像 PPT 或 PDF 一样，数据跟着文件走，支持换设备、转发使用。**
 
-由 [INYOUCRA](https://inyoucra.com) 出品 · MIT 开源 · 纯本地运行，数据不上传
+由 [INYOUCRA](https://inyoucra.com) 出品 · MIT 开源 · 纯本地运行，数据不上传 · 当前版本 [v1.0.0](CHANGELOG.md)
 
 👉 **安装页：<https://lengyangyang.github.io/html-plugin/>**
 
@@ -87,6 +87,13 @@ python3 tests/test_ledger.py   # 8 项
 
 Playwright 只用于测试，不会进入插件或生成的文件。
 
+## 反馈与参与
+
+- 问题和建议：[Issues](https://github.com/lengyangyang/html-plugin/issues/new/choose)
+- 参与开发：[CONTRIBUTING.md](CONTRIBUTING.md)
+- 安全漏洞：请按 [SECURITY.md](SECURITY.md) 私下报告
+- 更新记录：[CHANGELOG.md](CHANGELOG.md)
+
 ## 协议
 
 [MIT](LICENSE) © INYOUCRA
@@ -115,3 +122,5 @@ Made by [INYOUCRA](https://inyoucra.com) · MIT licensed · runs entirely on you
 **Tested** with automated end-to-end runs on Chromium and WebKit. Firefox and mobile browsers are not tested yet.
 
 **Build:** `python3 build.py` (standard library only). **Tests:** Playwright, see above.
+
+**Feedback:** [Issues](https://github.com/lengyangyang/html-plugin/issues/new/choose) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)

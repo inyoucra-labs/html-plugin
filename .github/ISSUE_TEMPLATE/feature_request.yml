@@ -1,0 +1,17 @@
+name: 功能建议 / Feature request
+description: 希望增加或改进的功能 / An idea or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: scene
+    attributes:
+      label: 你遇到的场景 / Your situation
+      description: 你在做什么，现在哪里不方便？ / What are you doing and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 希望怎样 / What you would like
+    validations:
+      required: true
