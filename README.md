@@ -39,8 +39,8 @@
 
 ## 先用示例试一试
 
-- [示例记账本（原文件）](https://lengyangyang.github.io/html-plugin/examples/ledger.html)：一个普通的 HTML，记几笔，再用插件转换。
-- [已转换好的示例](https://lengyangyang.github.io/html-plugin/examples/ledger-converted.html)：里面已有数据，下载后换个浏览器打开也还在。
+- [示例待办清单（原文件）](https://lengyangyang.github.io/html-plugin/examples/todo.html)：一个普通的 HTML，加几条待办，再用插件转换。
+- [已转换好的示例](https://lengyangyang.github.io/html-plugin/examples/todo-converted.html)：里面已有数据，下载后换个浏览器打开也还在。
 
 ## 支持的浏览器
 
@@ -141,7 +141,7 @@ python3 tests/test_safety.py   # 27 项：复制品、另存为、禁用存储�
 
 Made by [INYOUCRA](https://inyoucra.com) · MIT licensed · runs entirely on your machine, nothing is uploaded.
 
-**Install page: <https://lengyangyang.github.io/html-plugin/en/>** · Try the [example ledger](https://lengyangyang.github.io/html-plugin/examples/ledger.html) or the [already converted one](https://lengyangyang.github.io/html-plugin/examples/ledger-converted.html).
+**Install page: <https://lengyangyang.github.io/html-plugin/en/>** · Try the [example to-do list](https://lengyangyang.github.io/html-plugin/examples/todo.html) or the [already converted one](https://lengyangyang.github.io/html-plugin/examples/todo-converted.html).
 
 **Why.** HTML pages (often AI-generated) are great for slides, tables and trackers, but whatever you type into them lives in the browser's `localStorage` / `IndexedDB`, not in the file. Open the file on another computer, in another browser, or send it to a colleague, and the data is gone.
 

@@ -100,8 +100,8 @@
     }
   ],
   "demoH": "Try it with an example",
-  "demo1": "Example ledger (original)",
-  "demo1d": "Open it, add a few entries, then convert it",
+  "demo1": "Example to-do list (original)",
+  "demo1d": "Open it, add a few to-dos, then convert it",
   "demo2": "Already converted example",
   "demo2d": "Has data inside; open it in another browser",
   "brH": "Supported browsers",

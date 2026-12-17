@@ -160,11 +160,11 @@ def main():
         check("idb page reports db name without prefix", ci.evaluate("new Promise(r=>{var q=indexedDB.open('notesdb');q.onsuccess=()=>{r(q.result.name);q.result.close()}})") == "notesdb")
 
         # the pre-built example: opens with its data and is NOT marked unsaved on first open
-        ex = ROOT / "docs" / "examples" / "ledger-converted.html"
+        ex = ROOT / "docs" / "examples" / "todo-converted.html"
         for name, br in (("Chromium", cr), ("WebKit", wk)):
             ep = br.new_context().new_page()
             ep.goto(url(ex)); ep.wait_for_timeout(800)
-            check(f"{name}: example opens with its data", ep.inner_text("#total") == "3837.10", ep.inner_text("#total"))
+            check(f"{name}: example opens with its data", ep.inner_text("#done") == "2 / 5", ep.inner_text("#done"))
             check(f"{name}: fresh file is not marked unsaved", ep.evaluate("__hp.info().dirty") is False and ep.get_attribute("hp-badge", "data-state") == "saved")
             ep.context.close()
 

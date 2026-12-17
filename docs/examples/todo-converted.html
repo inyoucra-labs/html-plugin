@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head><!--hp:begin--><meta charset="utf-8"><script type="application/json" id="hp-data">{"spec":"hp/1","gen":"html-plugin 1.1.1","docId":"example-todo","rev":"example-1.1.1","version":1,"savedAt":"2026-12-17T00:00:00.000Z","ls":{"example-todo":"[{\"text\": \"订机票 Book the flights\", \"done\": true}, {\"text\": \"整理周报 Write the weekly report\", \"done\": true}, {\"text\": \"买生日礼物 Buy a birthday gift\", \"done\": false}, {\"text\": \"预约体检 Book a health check\", \"done\": false}, {\"text\": \"给植物浇水 Water the plants\", \"done\": false}]"},"idb":[]}</script><script type="text/plain" id="hp-src">gz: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</script><script id="hp-runtime">// HTML插件 / HTML Plugin v1.1.1 · MIT License · © 2026 INYOUCRA · https://github.com/lengyangyang/html-plugin
+(function () {
+'use strict';
+var W = window, D = document;
+if (W.__hp || W.__hpLib) return;
+var SPEC = 'hp/1';
+var VER = '1.1.1';
+var OP = Object.prototype.hasOwnProperty;
+function has(o, k) { return OP.call(o, k); }
+function clone(x) { return JSON.parse(JSON.stringify(x)); }
+function rid() {
+var a = new Uint8Array(12); crypto.getRandomValues(a);
+return Array.from(a, function (b) { return (b + 256).toString(16).slice(1); }).join('');
+}
+var ZH = /^zh/i.test(navigator.language || '');
+var T = ZH ? {
+saved: '已保存', unsaved: '未保存', save: '保存', saving: '保存中…', failed: '保存失败',
+loading: '正在载入文件中的数据…', loadFail: '载入数据失败：',
+conflict: '这个浏览器里有本文件尚未保存的改动，但你打开的文件是另一个版本。\n\n确定 = 保留本机未保存的改动\n取消 = 使用文件里的数据（丢弃本机改动）',
+noStore: '这个浏览器禁止了本地存储，数据只能保存进文件，关闭前请先保存。',
+blocked: '存储被禁用'
+} : {
+saved: 'Saved', unsaved: 'Unsaved', save: 'Save', saving: 'Saving…', failed: 'Save failed',
+loading: 'Loading data stored in this file…', loadFail: 'Could not load data: ',
+conflict: 'This browser has unsaved changes to this document, but the file you opened is a different version.\n\nOK = keep the unsaved changes in this browser\nCancel = use the data in the file (discard local changes)',
+noStore: 'This browser blocks local storage. Changes live only in the file: save before closing.',
+blocked: 'Storage blocked'
+};
+function b64(u8) {
+var s = '', C = 0x8000;
+for (var i = 0; i < u8.length; i += C) s += String.fromCharCode.apply(null, u8.subarray(i, i + C));
+return btoa(s);
+}
+function unb64(s) {
+var b = atob(s), u = new Uint8Array(b.length);
+for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+return u;
+}
+function gz(str) {
+var bytes = new TextEncoder().encode(str);
+if (typeof CompressionStream === 'undefined') return Promise.resolve('raw:' + b64(bytes));
+var s = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+return new Response(s).arrayBuffer().then(function (ab) { return 'gz:' + b64(new Uint8Array(ab)); });
+}
+function ungz(t) {
+var i = t.indexOf(':'), kind = t.slice(0, i), bytes = unb64(t.slice(i + 1));
+if (kind === 'raw') return Promise.resolve(new TextDecoder().decode(bytes));
+var s = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+return new Response(s).text();
+}
+function enc(v, jobs) {
+if (v === null) return null;
+var t = typeof v;
+if (t === 'string' || t === 'boolean') return v;
+if (t === 'number') return isFinite(v) ? v : { $hp: 'num', v: String(v) };
+if (t === 'undefined') return { $hp: 'undef' };
+if (t === 'bigint') return { $hp: 'big', v: v.toString() };
+if (v instanceof Date) return { $hp: 'date', v: String(v.getTime()) };
+if (v instanceof RegExp) return { $hp: 're', s: v.source, f: v.flags };
+if (typeof Blob !== 'undefined' && v instanceof Blob) {
+var o = { $hp: (typeof File !== 'undefined' && v instanceof File) ? 'file' : 'blob', type: v.type, d: '' };
+if (o.$hp === 'file') { o.name = v.name; o.lm = v.lastModified; }
+jobs.push(v.arrayBuffer().then(function (ab) { o.d = b64(new Uint8Array(ab)); }));
+return o;
+}
+if (v instanceof ArrayBuffer) return { $hp: 'ab', d: b64(new Uint8Array(v)) };
+if (ArrayBuffer.isView(v)) return { $hp: 'view', c: v.constructor.name, d: b64(new Uint8Array(v.buffer, v.byteOffset, v.byteLength)) };
+if (v instanceof Map) return { $hp: 'map', v: Array.from(v, function (e) { return [enc(e[0], jobs), enc(e[1], jobs)]; }) };
+if (v instanceof Set) return { $hp: 'set', v: Array.from(v, function (e) { return enc(e, jobs); }) };
+if (Array.isArray(v)) { var a = []; for (var i = 0; i < v.length; i++) a.push(enc(v[i], jobs)); return a; }
+var r = {};
+for (var k in v) if (has(v, k)) r[k] = enc(v[k], jobs);
+return has(r, '$hp') ? { $hp: 'obj', v: r } : r;
+}
+function dec(v) {
+if (v === null || typeof v !== 'object') return v;
+if (Array.isArray(v)) return v.map(dec);
+if (!has(v, '$hp')) { var r = {}; for (var k in v) if (has(v, k)) r[k] = dec(v[k]); return r; }
+switch (v.$hp) {
+case 'num': return Number(v.v);
+case 'undef': return undefined;
+case 'big': return BigInt(v.v);
+case 'date': return new Date(Number(v.v));
+case 're': return new RegExp(v.s, v.f);
+case 'blob': return new Blob([unb64(v.d)], { type: v.type });
+case 'file': return new File([unb64(v.d)], v.name, { type: v.type, lastModified: v.lm });
+case 'ab': return unb64(v.d).buffer;
+case 'view': {
+var u = unb64(v.d), C = W[v.c];
+if (v.c === 'DataView') return new DataView(u.buffer);
+return C ? new C(u.buffer, 0, u.byteLength / (C.BYTES_PER_ELEMENT || 1)) : u;
+}
+case 'map': return new Map(v.v.map(function (e) { return [dec(e[0]), dec(e[1])]; }));
+case 'set': return new Set(v.v.map(dec));
+case 'obj': { var o = {}; for (var q in v.v) if (has(v.v, q)) o[q] = dec(v.v[q]); return o; }
+}
+return v;
+}
+var IDBF = W.IDBFactory && IDBFactory.prototype;
+var rawOpen = IDBF && IDBF.open, rawDel = IDBF && IDBF.deleteDatabase, rawDbs = IDBF && IDBF.databases;
+var internal = false;
+function dumpDb(fullName, name) {
+return new Promise(function (res) {
+var r;
+try { r = rawOpen.call(indexedDB, fullName); } catch (e) { return res(null); }
+r.onupgradeneeded = function (e) { if (e.oldVersion === 0) { try { r.transaction.abort(); } catch (x) {} } };
+r.onerror = function (e) { if (e && e.preventDefault) e.preventDefault(); res(null); };
+r.onsuccess = function () {
+var db = r.result, names = Array.from(db.objectStoreNames);
+var out = { name: name, version: db.version, stores: [] };
+if (!names.length) { db.close(); return res(out); }
+var tx = db.transaction(names, 'readonly');
+names.forEach(function (sn) {
+var s = tx.objectStore(sn), kp = s.keyPath;
+if (kp != null && typeof kp !== 'string') kp = Array.from(kp);
+var so = { name: sn, keyPath: kp, autoIncrement: s.autoIncrement, indexes: [], records: [] };
+Array.from(s.indexNames).forEach(function (n) {
+var ix = s.index(n), ikp = ix.keyPath;
+if (typeof ikp !== 'string') ikp = Array.from(ikp);
+so.indexes.push({ name: n, keyPath: ikp, unique: ix.unique, multiEntry: ix.multiEntry });
+});
+var kr = s.getAllKeys(), vr = s.getAll();
+vr.onsuccess = function () { so._k = kr.result; so._v = vr.result; };
+out.stores.push(so);
+});
+tx.oncomplete = function () {
+db.close();
+var jobs = [];
+out.stores.forEach(function (so) {
+so.records = so._k.map(function (k, i) { return [enc(k, jobs), enc(so._v[i], jobs)]; });
+delete so._k; delete so._v;
+});
+Promise.all(jobs).then(function () { res(out); }, function () { res(null); });
+};
+tx.onabort = function () { db.close(); res(null); };
+};
+});
+}
+function delDb(fullName) {
+return new Promise(function (res) {
+var r = rawDel.call(indexedDB, fullName);
+r.onsuccess = r.onerror = function () { res(); };
+});
+}
+function createDb(fullName, d) {
+return new Promise(function (res, rej) {
+var r = rawOpen.call(indexedDB, fullName, d.version || 1);
+r.onupgradeneeded = function () {
+var db = r.result;
+d.stores.forEach(function (so) {
+var opt = { autoIncrement: !!so.autoIncrement };
+if (so.keyPath != null) opt.keyPath = so.keyPath;
+var s = db.createObjectStore(so.name, opt);
+so.indexes.forEach(function (ix) { s.createIndex(ix.name, ix.keyPath, { unique: ix.unique, multiEntry: ix.multiEntry }); });
+so.records.forEach(function (rec) {
+var v = dec(rec[1]);
+if (so.keyPath != null) s.put(v); else s.put(v, dec(rec[0]));
+});
+});
+};
+r.onsuccess = function () { r.result.close(); res(); };
+r.onerror = function () { rej(r.error); };
+});
+}
+function listDbs() {
+if (!rawDbs) return Promise.resolve([]);
+return rawDbs.call(indexedDB).then(function (l) { return l.map(function (x) { return x.name; }); }, function () { return []; });
+}
+var LT = '\x3c';
+var MB = LT + '!--hp:begin--' + '>', ME = LT + '!--hp:end--' + '>';
+var SO = LT + 'script', SC = LT + '/script>';
+function assemble(src, runtime, data, srcBlob) {
+var json = JSON.stringify(data).replace(/\x3c/g, '\\u003c');
+var blk = MB + LT + 'meta charset="utf-8">' +
+SO + ' type="application/json" id="hp-data">' + json + SC +
+SO + ' type="text/plain" id="hp-src">' + srcBlob + SC +
+SO + ' id="hp-runtime">' + runtime + SC + ME;
+var m = /\x3chead(?:\s[^>]*)?>/i.exec(src) || /\x3chtml(?:\s[^>]*)?>/i.exec(src) || /\x3c!doctype[^>]*>/i.exec(src);
+if (m) { var i = m.index + m[0].length; return src.slice(0, i) + blk + src.slice(i); }
+return blk + src;
+}
+function strip(src) {
+var a = src.indexOf(MB), b = src.indexOf(ME);
+return (a >= 0 && b > a) ? src.slice(0, a) + src.slice(b + ME.length) : src;
+}
+function fileName() {
+var n = '';
+try { n = decodeURIComponent(location.pathname.split('/').pop() || ''); } catch (e) {}
+if (!/\.html?$/i.test(n)) n = (n || D.title || 'document').replace(/[\\/:*?"\x3c>|]+/g, '_') + '.html';
+return n;
+}
+function download(text, name) {
+var u = URL.createObjectURL(new Blob([text], { type: 'text/html' }));
+var a = D.createElement('a');
+a.href = u; a.download = name; a.style.display = 'none';
+(D.body || D.documentElement).appendChild(a);
+a.click();
+setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 5000);
+}
+var RT_EL = D.currentScript;
+var RT_SRC = RT_EL && RT_EL.id === 'hp-runtime' ? RT_EL.textContent : null;
+W.__hpLib = {
+spec: SPEC, ver: VER, T: T, ZH: ZH, rid: rid, gz: gz, assemble: assemble, strip: strip,
+dumpDb: dumpDb, listDbs: listDbs, download: download, fileName: fileName
+};
+var dataEl = D.getElementById('hp-data');
+if (!dataEl || !RT_SRC) return;
+var FILE;
+try { FILE = JSON.parse(dataEl.textContent); } catch (e) { console.error('[hp] unreadable hp-data', e); return; }
+var SRC_BLOB = (D.getElementById('hp-src') || {}).textContent || '';
+function hash(str) {
+var h = 0x811c9dc5;
+for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+return (h + 0x100000000).toString(16).slice(1);
+}
+var DOC = FILE.docId, LK = DOC + '.' + hash(location.protocol + '//' + location.host + location.pathname);
+var PFX = '__hp:' + LK + ':', SK = '__hp_state:' + LK;
+var realLS = null;
+try { realLS = W.localStorage; realLS.getItem(SK); } catch (e) { realLS = null; }
+function loadState() { try { return JSON.parse(realLS.getItem(SK)); } catch (e) { return null; } }
+var stateWarned = false;
+function saveState() {
+if (!realLS) return;
+try { realLS.setItem(SK, JSON.stringify(state)); }
+catch (e) { if (!stateWarned) { stateWarned = true; console.warn('[hp] could not cache unsaved changes', e); } }
+}
+var fileIdb = (FILE.idb || []).map(function (d) { return d.name; });
+var st = loadState(), state, mem, needRestore = false;
+var idbStale = !IDBF && fileIdb.length > 0;
+if (st && st.dirty && (st.baseRev === FILE.rev || confirm(T.conflict))) {
+state = st; state.baseRev = FILE.rev; mem = st.ls || {}; state.ls = mem;
+} else {
+var localIdb = (st && st.idbNames) || [];
+var all = localIdb.concat(fileIdb.filter(function (n) { return localIdb.indexOf(n) < 0; }));
+needRestore = !!(IDBF && all.length && (!st || st.dirty || st.idbRev !== FILE.rev));
+mem = clone(FILE.ls || {});
+state = { baseRev: FILE.rev, dirty: false, ls: mem, idbRev: needRestore ? null : FILE.rev, idbNames: all };
+}
+if (needRestore) {
+if (!realLS) { idbStale = true; console.warn('[hp] storage blocked, IndexedDB data not restored'); }
+else {
+var rk = '__hp_reload:' + DOC, tries = 0;
+try { tries = +sessionStorage.getItem(rk) || 0; } catch (e) {}
+D.write(LT + 'plaintext style="display:none">');
+var ov = D.createElement('div');
+ov.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:14px system-ui,sans-serif;background:#fff;color:#333;z-index:2147483647';
+ov.textContent = T.loading;
+D.documentElement.appendChild(ov);
+if (tries > 2) { ov.textContent = T.loadFail + 'reload loop'; return; }
+internal = true;
+new Promise(function (r) { setTimeout(r, 0); })
+.then(function () { return Promise.all(state.idbNames.map(function (n) { return delDb(PFX + n); })); })
+.then(function () { return Promise.all((FILE.idb || []).map(function (d) { return createDb(PFX + d.name, d); })); })
+.then(function () {
+state.idbRev = FILE.rev; saveState();
+try { sessionStorage.setItem(rk, String(tries + 1)); } catch (e) {}
+location.reload();
+}, function (e) { ov.textContent = T.loadFail + (e && e.message || e); });
+return;
+}
+}
+try { sessionStorage.removeItem('__hp_reload:' + DOC); } catch (e) {}
+saveState();
+var chg = 0;
+var store = {
+getItem: function (k) { k = String(k); return has(mem, k) ? mem[k] : null; },
+setItem: function (k, v) { k = String(k); v = String(v); if (mem[k] !== v || !has(mem, k)) { mem[k] = v; changed(); } },
+removeItem: function (k) { k = String(k); if (has(mem, k)) { delete mem[k]; changed(); } },
+clear: function () { var ks = Object.keys(mem); if (ks.length) { ks.forEach(function (k) { delete mem[k]; }); changed(); } },
+key: function (i) { var ks = Object.keys(mem); return i >= 0 && i < ks.length ? ks[i] : null; }
+};
+Object.defineProperty(store, 'length', { get: function () { return Object.keys(mem).length; }, configurable: true });
+if (W.Storage) Object.setPrototypeOf(store, Storage.prototype);
+var proxy = new Proxy(store, {
+get: function (t, p) { if (typeof p === 'symbol' || p in t) return t[p]; return has(mem, p) ? mem[p] : undefined; },
+set: function (t, p, v) { if (typeof p !== 'symbol' && !(p in t)) store.setItem(p, v); return true; },
+deleteProperty: function (t, p) { if (typeof p !== 'symbol') store.removeItem(p); return true; },
+has: function (t, p) { return p in t || (typeof p === 'string' && has(mem, p)); },
+ownKeys: function () { return Object.keys(mem); },
+getOwnPropertyDescriptor: function (t, p) {
+if (typeof p === 'string' && has(mem, p)) return { value: mem[p], writable: true, enumerable: true, configurable: true };
+return undefined;
+}
+});
+try { Object.defineProperty(W, 'localStorage', { configurable: true, enumerable: true, get: function () { return proxy; } }); }
+catch (e) { console.warn('[hp] could not take over localStorage', e); }
+var dn = null;
+function trackIdb(n) { if (state.idbNames.indexOf(n) < 0) { state.idbNames.push(n); saveState(); } }
+function dbOf(x) {
+try {
+if (x instanceof IDBDatabase) return x;
+if (x instanceof IDBObjectStore) return x.transaction.db;
+if (W.IDBIndex && x instanceof IDBIndex) return x.objectStore.transaction.db;
+if (W.IDBCursor && x instanceof IDBCursor) return dbOf(x.source);
+} catch (e) {}
+return null;
+}
+function mine(x) {
+var d = dbOf(x); if (!d) return true;
+var n = dn && dn.get ? dn.get.call(d) : d.name;
+return String(n).indexOf(PFX) === 0;
+}
+function wrapDirty(p, ms) {
+ms.forEach(function (m) {
+var o = p && p[m];
+if (typeof o !== 'function') return;
+p[m] = function () { var r = o.apply(this, arguments); if (!internal && mine(this)) changed(); return r; };
+});
+}
+if (IDBF) {
+internal = false;
+IDBF.open = function (name, ver) {
+name = String(name); trackIdb(name);
+return (arguments.length > 1 && ver !== undefined) ? rawOpen.call(this, PFX + name, ver) : rawOpen.call(this, PFX + name);
+};
+IDBF.deleteDatabase = function (name) { changed(); return rawDel.call(this, PFX + String(name)); };
+if (rawDbs) IDBF.databases = function () {
+return rawDbs.call(this).then(function (l) {
+return l.filter(function (x) { return x.name.indexOf(PFX) === 0; })
+.map(function (x) { return { name: x.name.slice(PFX.length), version: x.version }; });
+});
+};
+dn = Object.getOwnPropertyDescriptor(IDBDatabase.prototype, 'name');
+if (dn && dn.get) Object.defineProperty(IDBDatabase.prototype, 'name', {
+configurable: true, enumerable: dn.enumerable,
+get: function () { var n = dn.get.call(this); return n.indexOf(PFX) === 0 ? n.slice(PFX.length) : n; }
+});
+wrapDirty(IDBObjectStore.prototype, ['put', 'add', 'delete', 'clear', 'createIndex', 'deleteIndex']);
+wrapDirty(W.IDBCursor && IDBCursor.prototype, ['update', 'delete']);
+wrapDirty(IDBDatabase.prototype, ['createObjectStore', 'deleteObjectStore']);
+}
+var handle = null, autoOK = false, saving = null, again = false, lastSaved = null, failed = false;
+var cacheTimer = 0, autoTimer = 0;
+function changed() {
+if (internal) return;
+chg++; state.dirty = true; failed = false; ui();
+clearTimeout(cacheTimer); cacheTimer = setTimeout(saveState, 250);
+if (autoOK) { clearTimeout(autoTimer); autoTimer = setTimeout(function () { save(false); }, 1500); }
+}
+function handleDb() {
+return new Promise(function (res, rej) {
+var r = rawOpen.call(indexedDB, '__hp_handles', 1);
+r.onupgradeneeded = function () { r.result.createObjectStore('h'); };
+r.onsuccess = function () { res(r.result); };
+r.onerror = function () { rej(r.error); };
+});
+}
+function handleOp(mode, fn) {
+return handleDb().then(function (db) {
+return new Promise(function (res) {
+var tx = db.transaction('h', mode), req = fn(tx.objectStore('h'));
+tx.oncomplete = function () { db.close(); res(req && req.result); };
+tx.onerror = tx.onabort = function () { db.close(); res(null); };
+});
+}).catch(function () { return null; });
+}
+var canFS = typeof W.showSaveFilePicker === 'function';
+async function ensureHandle(gesture) {
+if (!handle) handle = await handleOp('readonly', function (s) { return s.get(LK); });
+if (handle && handle.name !== fileName()) handle = null;
+if (handle) {
+var p = 'denied';
+try { p = await handle.queryPermission({ mode: 'readwrite' }); } catch (e) {}
+if (p !== 'granted' && gesture) { try { p = await handle.requestPermission({ mode: 'readwrite' }); } catch (e) {} }
+if (p === 'granted') return handle;
+if (!gesture) return null;
+}
+if (!gesture) return null;
+try {
+handle = await W.showSaveFilePicker({ suggestedName: fileName(), types: [{ description: 'HTML', accept: { 'text/html': ['.html', '.htm'] } }] });
+} catch (e) {
+if (e && e.name === 'AbortError') throw e;
+canFS = false; return null;
+}
+var h = handle;
+if (h.name !== fileName()) { handle = null; return { once: h }; }
+handleOp('readwrite', function (s) { return s.put(h, LK); });
+return handle;
+}
+if (canFS) ensureHandle(false).then(function (h) { if (h) { autoOK = true; if (state.dirty) changed(); } }, function () {});
+var srcCache = null;
+async function build() {
+var dbs = [];
+if (idbStale) dbs = clone(FILE.idb || []);
+else if (IDBF) {
+await new Promise(function (r) { setTimeout(r, 0); });
+dbs = (await Promise.all(state.idbNames.map(function (n) { return dumpDb(PFX + n, n); }))).filter(Boolean);
+}
+var data = { spec: SPEC, gen: 'html-plugin ' + VER, docId: DOC, rev: rid(), version: (FILE.version || 0) + 1, savedAt: new Date().toISOString(), ls: clone(mem), idb: dbs };
+if (srcCache === null) srcCache = await ungz(SRC_BLOB);
+return { data: data, text: assemble(srcCache, RT_SRC, data, SRC_BLOB) };
+}
+async function doSave(gesture, forceDownload) {
+var h = null;
+if (canFS && !forceDownload) {
+try { h = await ensureHandle(gesture); }
+catch (e) { return 'cancel'; }
+if (!h && canFS) return 'need-gesture';
+} else if (!gesture) return 'need-gesture';
+var c0 = chg;
+ui('saving');
+var b = await build();
+if (h && h.once) { var w1 = await h.once.createWritable(); await w1.write(b.text); await w1.close(); }
+else if (h) { var w = await h.createWritable(); await w.write(b.text); await w.close(); autoOK = true; }
+else download(b.text, fileName());
+FILE = b.data;
+state.baseRev = b.data.rev; state.idbRev = b.data.rev;
+if (chg === c0) state.dirty = false;
+saveState(); lastSaved = new Date();
+return 'ok';
+}
+function save(gesture, forceDownload) {
+if (saving) { again = true; return saving; }
+saving = doSave(!!gesture, !!forceDownload).then(function (r) { failed = false; return r; }, function (e) {
+failed = true; console.error('[hp] save failed', e); return 'error';
+}).then(function (r) {
+saving = null; ui();
+if (again) { again = false; if (state.dirty && autoOK) save(false); }
+return r;
+});
+return saving;
+}
+var host = null, dot, txt, btn;
+function mountUI() {
+host = D.createElement('hp-badge');
+host.style.cssText = 'all:initial;position:fixed;right:12px;bottom:12px;z-index:2147483647';
+var sh = host.attachShadow({ mode: 'open' });
+var css = D.createElement('style');
+css.textContent = [
+'.b{display:flex;align-items:center;gap:8px;font:13px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",system-ui,sans-serif;color:#1d2b28;',
+'background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #d7efe6;border-radius:14px;',
+'padding:6px 6px 6px 12px;box-shadow:0 1px 2px rgba(16,60,50,.06),0 8px 24px rgba(16,60,50,.12)}',
+'.d{width:7px;height:7px;border-radius:50%;background:#2fbf9b;flex:none;box-shadow:0 0 0 3px rgba(47,191,155,.18)}',
+'.b.u .d,.b.w .d{background:#f5a524;box-shadow:0 0 0 3px rgba(245,165,36,.2)}.b.e .d{background:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.2)}',
+'.t{display:none;color:#6a7a76;white-space:nowrap}',
+'.b:hover .t,.b.u .t,.b.e .t,.b.s .t,.b.w .t{display:inline}',
+'button{font:inherit;font-weight:600;color:#fff;background:#2fbf9b;border:0;border-radius:9px;padding:7px 14px;cursor:pointer;',
+'box-shadow:inset 0 -1px 0 rgba(0,0,0,.1);transition:background .15s}',
+'button:hover{background:#1f9e7f}'
+].join('');
+var b = D.createElement('div'); b.className = 'b'; b.setAttribute('part', 'badge');
+b.title = (ZH ? 'HTML插件 v' : 'HTML Plugin v') + VER;
+dot = D.createElement('span'); dot.className = 'd';
+txt = D.createElement('span'); txt.className = 't';
+btn = D.createElement('button'); btn.type = 'button'; btn.textContent = T.save;
+btn.addEventListener('click', function () { save(true); });
+b.appendChild(dot); b.appendChild(txt); b.appendChild(btn);
+sh.appendChild(css); sh.appendChild(b);
+host._b = b;
+(D.body || D.documentElement).appendChild(host);
+ui();
+}
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function ui(mode) {
+if (!host) return;
+var b = host._b, cls = 'b';
+if (mode === 'saving' || saving) { cls += ' s'; txt.textContent = T.saving; }
+else if (failed) { cls += ' e'; txt.textContent = T.failed; }
+else if (state.dirty) { cls += ' u'; txt.textContent = T.unsaved; }
+else txt.textContent = T.saved + (lastSaved ? ' ' + pad(lastSaved.getHours()) + ':' + pad(lastSaved.getMinutes()) : '');
+if (!realLS && !saving) { txt.textContent += ' · ' + T.blocked; cls += ' w'; b.title = T.noStore; }
+b.className = cls;
+host.setAttribute('data-state', state.dirty ? 'unsaved' : 'saved');
+}
+function keepUI() { if (!host) mountUI(); else if (!host.isConnected) (D.body || D.documentElement).appendChild(host); }
+if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', keepUI); else keepUI();
+setInterval(keepUI, 2000);
+W.addEventListener('keydown', function (e) {
+if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 's' || e.key === 'S')) {
+e.preventDefault(); e.stopImmediatePropagation(); save(true);
+}
+}, true);
+W.addEventListener('beforeunload', function (e) {
+if (state.dirty) { e.preventDefault(); e.returnValue = ''; }
+});
+if (!realLS) console.warn('[hp] ' + T.noStore);
+W.__hp = {
+spec: SPEC, docId: DOC,
+save: function () { return save(true); },
+download: function () { return save(true, true); },
+info: function () { return { plugin: VER, version: FILE.version, rev: FILE.rev, dirty: state.dirty, idbNames: state.idbNames.slice(), autosave: autoOK, idbPrefix: PFX, storage: !!realLS }; }
+};
+})();</script><!--hp:end-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>示例待办清单 · Example to-do list</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f6faf9;color:#1d2b28;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+  main{max-width:640px;margin:0 auto;padding:40px 20px 80px}
+  h1{font-size:24px;margin:0 0 4px}
+  .sub{color:#6a7a76;margin:0 0 24px;font-size:14px}
+  .card{background:#fff;border:1px solid #e6eeec;border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(16,60,50,.05)}
+  form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  input[type=text],button{font:inherit;border-radius:10px;border:1px solid #d7e3e0;padding:9px 12px;min-width:0}
+  input[type=text]:focus{outline:2px solid #2fbf9b;outline-offset:-1px;border-color:#2fbf9b}
+  button{background:#2fbf9b;color:#fff;border:0;font-weight:600;cursor:pointer;padding:9px 18px}
+  button:hover{background:#1f9e7f}
+  .prog{display:flex;justify-content:space-between;align-items:baseline;margin:18px 2px 6px;color:#6a7a76;font-size:14px}
+  .prog b{font-size:20px;color:#1d2b28;font-variant-numeric:tabular-nums}
+  .bar{height:6px;border-radius:3px;background:#eef3f1;overflow:hidden;margin:0 2px 8px}
+  .bar i{display:block;height:100%;width:0;background:#2fbf9b;border-radius:3px;transition:width .25s}
+  ul{list-style:none;margin:0;padding:0}
+  li{display:grid;grid-template-columns:22px minmax(0,1fr) 28px;gap:12px;align-items:center;padding:11px 2px;border-top:1px solid #eef3f1}
+  li input{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;border:1.5px solid #c5d6d1;border-radius:6px;cursor:pointer;display:grid;place-items:center}
+  li input:checked{background:#2fbf9b;border-color:#2fbf9b}
+  li input:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+  li .n{overflow-wrap:anywhere}
+  li.done .n{color:#9aa8a5;text-decoration:line-through}
+  li button{background:none;color:#9aa8a5;padding:0;font-size:18px;line-height:1}
+  li button:hover{background:none;color:#d14343}
+  .empty{color:#9aa8a5;text-align:center;padding:24px 0;display:block}
+  .tip{margin-top:20px;font-size:13px;color:#6a7a76;background:#e8f8f2;border-radius:12px;padding:12px 14px}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="h">示例待办清单</h1>
+  <p class="sub" id="s">一个普通的 HTML 页面：数据存在浏览器的 localStorage 里。</p>
+  <div class="card">
+    <form id="f">
+      <input id="text" type="text" placeholder="要做什么？" required>
+      <button id="add">添加</button>
+    </form>
+    <div class="prog"><span id="pl">已完成</span><b id="done">0 / 0</b></div>
+    <div class="bar"><i id="bar"></i></div>
+    <ul id="list"></ul>
+  </div>
+  <p class="tip" id="tip">试试看：加几条待办、勾掉几条，再换一个浏览器打开这个文件，数据就不见了。用「HTML插件」转换后，数据会跟着文件走。</p>
+</main>
+<script>
+(function () {
+  var KEY = 'example-todo';
+  var en = !/^zh/i.test(navigator.language || '');
+  var $ = function (id) { return document.getElementById(id); };
+  if (en) {
+    document.documentElement.lang = 'en';
+    document.title = 'Example to-do list';
+    $('h').textContent = 'Example to-do list';
+    $('s').textContent = 'A plain HTML page: its data lives in the browser\u2019s localStorage.';
+    $('text').placeholder = 'What needs doing?';
+    $('add').textContent = 'Add';
+    $('pl').textContent = 'Done';
+    $('tip').textContent = 'Try it: add a few to-dos and tick some off, then open this file in another browser and the data is gone. Convert it with HTML Plugin and the data travels with the file.';
+  }
+  if (window.__hp) {
+    $('tip').textContent = en ? 'This file has been converted with HTML Plugin: its data is stored inside the file. Open it in another browser or send it to someone and the data is still there. Click Save (bottom right) after changes.'
+                              : '这是用「HTML插件」转换过的文件：数据存在文件里。换个浏览器打开、发给别人，数据都还在。改完记得点右下角「保存」。';
+  }
+  var items = [];
+  try { items = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { items = []; }
+  function save() { localStorage.setItem(KEY, JSON.stringify(items)); }
+  function render() {
+    var ul = $('list'); ul.textContent = '';
+    if (!items.length) {
+      var e = document.createElement('li'); e.className = 'empty';
+      e.textContent = en ? 'Nothing to do yet' : '还没有待办'; ul.appendChild(e);
+    }
+    items.forEach(function (it) {
+      var li = document.createElement('li'); if (it.done) li.className = 'done';
+      var c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!it.done;
+      c.setAttribute('aria-label', en ? 'Done' : '完成');
+      c.onchange = function () { it.done = c.checked; save(); render(); };
+      var n = document.createElement('span'); n.className = 'n'; n.textContent = it.text;
+      var x = document.createElement('button'); x.type = 'button'; x.textContent = '\u00d7'; x.title = en ? 'Delete' : '删除';
+      x.onclick = function () { items = items.filter(function (y) { return y !== it; }); save(); render(); };
+      li.appendChild(c); li.appendChild(n); li.appendChild(x); ul.appendChild(li);
+    });
+    var d = items.filter(function (it) { return it.done; }).length;
+    $('done').textContent = d + ' / ' + items.length;
+    $('bar').style.width = (items.length ? d / items.length * 100 : 0) + '%';
+  }
+  $('f').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    items.push({ text: $('text').value.trim(), done: false });
+    save(); render(); $('text').value = ''; $('text').focus();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

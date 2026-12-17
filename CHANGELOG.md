@@ -4,7 +4,8 @@
 
 ## [未发布] / Unreleased
 
-（暂无）
+### 变更 / Changed
+- 示例和演示动图由记账本改为待办清单（`examples/todo.html`）。旧的示例地址 `examples/ledger*.html` 仍可打开，内容同新示例。
 
 ## [1.1.1] - 2026-12-17
 

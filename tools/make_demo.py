@@ -9,10 +9,10 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BM = (ROOT / "dist" / "bookmarklet.txt").read_text("utf-8")
-EXAMPLE = (ROOT / "examples" / "ledger.html").resolve()
+EXAMPLE = (ROOT / "examples" / "todo.html").resolve()
 OUT = ROOT / "docs" / "demo.png"
 VIEW = {"width": 860, "height": 560}
-ENTRIES = '[{"date":"2026-12-01","note":"工资","amt":5200},{"date":"2026-12-03","note":"房租","amt":-1800},{"date":"2026-12-08","note":"超市","amt":-236.4}]'
+ENTRIES = '[{"text":"买牛奶","done":true},{"text":"写周报","done":false},{"text":"预约体检","done":false}]'
 
 CAPTION_JS = """([n, zh, en]) => {
   let c = document.getElementById('__demo_cap');
@@ -71,7 +71,7 @@ def main():
         b = p.chromium.launch()
         a = b.new_context(viewport=VIEW, locale="zh-CN", accept_downloads=True).new_page()
         a.goto(EXAMPLE.as_uri())
-        a.evaluate("e => { localStorage.setItem('example-ledger', e); }", ENTRIES)
+        a.evaluate("e => { localStorage.setItem('example-todo', e); }", ENTRIES)
         a.reload(); a.wait_for_timeout(300)
         shot(a, 1, "平时在用的 HTML：数据存在浏览器里", "Your HTML page keeps its data in the browser", frames, 2600)
 
@@ -86,7 +86,7 @@ def main():
             a.click("hp-convert >> button.go")
         with a.expect_download() as dl:
             fc.value.set_files(str(EXAMPLE))
-        new = tmp / "ledger.html"; dl.value.save_as(new)
+        new = tmp / "todo.html"; dl.value.save_as(new)
 
         cc = b.new_context(viewport=VIEW, locale="zh-CN")
         # headless Chromium cannot show the real "Save as" dialog: stand in for it, as in the tests
@@ -96,7 +96,7 @@ def main():
         c = cc.new_page()
         c.goto(new.as_uri()); c.wait_for_timeout(500)
         shot(c, 4, "新文件在任何浏览器打开，数据都在", "The new file opens with its data anywhere", frames, 3000)
-        c.fill("#note", "咖啡"); c.fill("#amt", "-6.5"); c.click("#add"); c.wait_for_timeout(300)
+        c.check("#list li:nth-child(2) input"); c.fill("#text", "给植物浇水"); c.click("#add"); c.wait_for_timeout(300)
         shot(c, 5, "改了以后，右下角显示「未保存」", "Edit it: the corner shows “unsaved”", frames, 2400)
         c.click("hp-badge >> button")
         c.wait_for_function("() => document.querySelector('hp-badge').getAttribute('data-state') === 'saved'")

@@ -12,7 +12,7 @@ PAGES, OUT = ROOT / "tests" / "pages", ROOT / "tests" / "out-safety"
 BM = (ROOT / "dist" / "bookmarklet.txt").read_text("utf-8")
 RT = (ROOT / "dist" / "hp-runtime.js").read_text("utf-8")
 VER = (ROOT / "VERSION").read_text("utf-8").strip()
-EXAMPLE = ROOT / "docs" / "examples" / "ledger-converted.html"
+EXAMPLE = ROOT / "docs" / "examples" / "todo-converted.html"
 _spec = importlib.util.spec_from_file_location("hpbuild", ROOT / "build.py")
 build = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(build)
 results = []
@@ -45,8 +45,8 @@ def hp_data(text):
     return json.loads(re.search(r'id="hp-data">(.*?)</script>', text, re.S).group(1).replace("\\u003c", "<"))
 
 
-def add_entry(page, note, amt):
-    page.fill("#note", note); page.fill("#amt", amt); page.click("#add"); page.wait_for_timeout(200)
+def add_entry(page, text):
+    page.fill("#text", text); page.click("#add"); page.wait_for_timeout(200)
 
 
 def notes_file(path):
@@ -84,14 +84,14 @@ def main():
         # 1. two copies of one file in the same browser stay separate
         ctx = cr.new_context(); ctx.add_init_script(OPFS_PICKER)
         a = ctx.new_page(); a.goto(base + "A.html"); a.wait_for_timeout(400)
-        add_entry(a, "A未保存", "-1")
+        add_entry(a, "A未保存")
         b = ctx.new_page(); b.goto(base + "B.html"); b.wait_for_timeout(400)
         check("copy does not see the other copy's unsaved edits", "A未保存" not in b.inner_text("body"))
         check("copy opens as saved", b.evaluate("__hp.info().dirty") is False)
         a.click("hp-badge >> button"); a.wait_for_timeout(800)
         b.reload(); b.wait_for_timeout(600)
         check("copy does not take over the other copy's save target", b.evaluate("__hp.info().autosave") is False)
-        add_entry(b, "B的记录", "-2"); b.wait_for_timeout(2500)
+        add_entry(b, "B的记录"); b.wait_for_timeout(2500)
         files = b.evaluate(OPFS_READ)
         check("copy's edits never reach the other file", "B的记录" not in files.get("A.html", "") and "A未保存" in files.get("A.html", ""),
               sorted(files))
@@ -104,10 +104,10 @@ def main():
         ctx = cr.new_context(); ctx.add_init_script(OPFS_PICKER)
         c = ctx.new_page(); c.goto(base + "C.html"); c.wait_for_timeout(400)
         c.evaluate("window.__pickName = 'other.html'")
-        add_entry(c, "第一次", "-1"); c.click("hp-badge >> button"); c.wait_for_timeout(800)
+        add_entry(c, "第一次"); c.click("hp-badge >> button"); c.wait_for_timeout(800)
         check("save as another name writes that file", "第一次" in c.evaluate(OPFS_READ).get("other.html", ""))
         check("no autosave into a differently named file", c.evaluate("__hp.info().autosave") is False)
-        add_entry(c, "第二次", "-1"); c.wait_for_timeout(2500)
+        add_entry(c, "第二次"); c.wait_for_timeout(2500)
         check("later edits are not written there silently", "第二次" not in c.evaluate(OPFS_READ)["other.html"])
         c.once("dialog", lambda d: d.accept()); c.reload(); c.wait_for_timeout(600)
         check("not remembered after reload", c.evaluate("__hp.info().autosave") is False)

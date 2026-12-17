@@ -88,12 +88,12 @@ def convert_file(src: str, runtime: str, data: dict) -> str:
     return src[:i] + blk + src[i:]
 
 
-EXAMPLE_ENTRIES = [
-    {"date": "2026-12-01", "note": "工资 Salary", "amt": 5200},
-    {"date": "2026-12-03", "note": "房租 Rent", "amt": -1800},
-    {"date": "2026-12-08", "note": "超市 Groceries", "amt": -236.4},
-    {"date": "2026-12-12", "note": "咖啡 Coffee", "amt": -6.5},
-    {"date": "2026-12-15", "note": "稿费 Freelance", "amt": 680},
+EXAMPLE_TODOS = [
+    {"text": "订机票 Book the flights", "done": True},
+    {"text": "整理周报 Write the weekly report", "done": True},
+    {"text": "买生日礼物 Buy a birthday gift", "done": False},
+    {"text": "预约体检 Book a health check", "done": False},
+    {"text": "给植物浇水 Water the plants", "done": False},
 ]
 
 
@@ -127,12 +127,16 @@ def main():
         write(DOCS / out_docs, page)
         pages[out_dist] = page
 
-    src = (ROOT / "examples" / "ledger.html").read_text("utf-8")
-    data = {"spec": "hp/1", "gen": "html-plugin " + ver, "docId": "example-ledger", "rev": "example-" + ver,
+    src = (ROOT / "examples" / "todo.html").read_text("utf-8")
+    data = {"spec": "hp/1", "gen": "html-plugin " + ver, "docId": "example-todo", "rev": "example-" + ver,
             "version": 1, "savedAt": "2026-12-17T00:00:00.000Z",
-            "ls": {"example-ledger": json.dumps(EXAMPLE_ENTRIES, ensure_ascii=False)}, "idb": []}
+            "ls": {"example-todo": json.dumps(EXAMPLE_TODOS, ensure_ascii=False)}, "idb": []}
+    converted = convert_file(src, rt, data)
+    write(DOCS / "examples" / "todo.html", src)
+    write(DOCS / "examples" / "todo-converted.html", converted)
+    # the v1.1.0 / v1.1.1 install pages (also attached to those releases) link these names: keep them working
     write(DOCS / "examples" / "ledger.html", src)
-    write(DOCS / "examples" / "ledger-converted.html", convert_file(src, rt, data))
+    write(DOCS / "examples" / "ledger-converted.html", converted)
 
     sums = [(n, (DIST / n).read_bytes()) for n in ("bookmarklet.txt", "hp-runtime.js", "install.html", "install.en.html")]
     write(DIST / "SHA256SUMS", "".join(f"{hashlib.sha256(b).hexdigest()}  {n}\n" for n, b in sums))
