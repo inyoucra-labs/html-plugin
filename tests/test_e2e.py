@@ -96,11 +96,16 @@ def main():
         check("unsaved edit survives reload", "未保存的一条" in items(p2), items(p2))
         check("still flagged unsaved after reload", p2.get_attribute("hp-badge", "data-state") == "unsaved")
 
-        # 5. conflict: unsaved local edits on v2, then the older v1 file is opened
+        # 5. another copy of the document at another path is a separate file: no prompt, its own data
+        p2b = c2.new_page(); p2b.goto(url(v1))
+        check("older copy elsewhere opens with its own data", items(p2b) == ["买牛奶", "写周报"], items(p2b))
+        p2b.close()
+        # conflict: unsaved local edits on v2, then v2's file is replaced by the older v1 at the same path
+        shutil.copy(v1, v2)
         seen = []
         h = lambda d: (seen.append(d.type), d.dismiss() if d.type == "confirm" else d.accept())
         p2.on("dialog", h)
-        p2.goto(url(v1))
+        p2.goto(url(v2))
         check("conflict asks the user", "confirm" in seen, seen)
         check("choosing the file shows the file's data", items(p2) == ["买牛奶", "写周报"], items(p2))
         p2.remove_listener("dialog", h)

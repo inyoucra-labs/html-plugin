@@ -100,11 +100,15 @@ EXAMPLE_ENTRIES = [
 def main():
     ver = (ROOT / "VERSION").read_text("utf-8").strip()
     rt = squeeze((SRC / "runtime.js").read_text("utf-8")).replace("__HP_VERSION__", ver)
+    # kept in every converted file, so anyone reading its source can tell what this script is
+    rt = f"// HTML插件 / HTML Plugin v{ver} · MIT License · © 2026 INYOUCRA · https://github.com/lengyangyang/html-plugin\n" + rt
     check_embeddable(rt, "runtime.js")
-    conv = squeeze((SRC / "converter.js").read_text("utf-8"))
+    conv = squeeze((SRC / "converter.js").read_text("utf-8")).replace("__HP_VERSION__", ver)
     if "__RUNTIME_SRC__" not in conv:
         sys.exit("converter.js: placeholder missing")
     conv = conv.replace("__RUNTIME_SRC__", json.dumps(rt, ensure_ascii=False))
+    # non-ASCII only occurs inside string literals here; \uXXXX is shorter in a URL than percent-encoded UTF-8
+    conv = "".join(c if ord(c) < 128 else "".join(f"\\u{u:04x}" for u in struct.unpack(f"<{len(c.encode('utf-16-le')) // 2}H", c.encode("utf-16-le"))) for c in conv)
     code = "void " + conv.rstrip(";")
     url = bookmarklet_url(code)
     sha = hashlib.sha256(url.encode("utf-8")).hexdigest()

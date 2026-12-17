@@ -90,7 +90,7 @@ def main():
 
         cc = b.new_context(viewport=VIEW, locale="zh-CN")
         # headless Chromium cannot show the real "Save as" dialog: stand in for it, as in the tests
-        cc.add_init_script("""window.showSaveFilePicker = async () => ({
+        cc.add_init_script("""window.showSaveFilePicker = async (o) => ({ name: o.suggestedName,
           queryPermission: async () => 'granted', requestPermission: async () => 'granted',
           createWritable: async () => ({ write: async () => {}, close: async () => {} }) });""")
         c = cc.new_page()

@@ -30,3 +30,4 @@ jobs:
         run: |
           python tests/test_e2e.py
           python tests/test_ledger.py
+          python tests/test_safety.py

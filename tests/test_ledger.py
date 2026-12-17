@@ -78,7 +78,7 @@ def main():
         c4 = pw.chromium.launch_persistent_context(prof(), accept_downloads=True)
         c4.add_init_script("""
           window.__written = [];
-          window.showSaveFilePicker = async () => ({
+          window.showSaveFilePicker = async (o) => ({ name: o.suggestedName,
             queryPermission: async () => 'granted', requestPermission: async () => 'granted',
             createWritable: async () => { let buf = ''; return { write: async t => { buf += t; }, close: async () => { window.__written.push(buf); } }; }
           });""")

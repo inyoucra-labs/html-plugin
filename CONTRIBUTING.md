@@ -16,6 +16,7 @@
    python3 build.py
    python3 tests/test_e2e.py
    python3 tests/test_ledger.py
+   python3 tests/test_safety.py
    ```
    测试需要 Playwright：`pip install playwright && playwright install chromium webkit`。
 3. 把 `dist/` 和 `docs/` 的构建结果一起提交（GitHub Actions 会检查它们是否最新），再发 Pull Request，说明改了什么、为什么改、怎么验证的。

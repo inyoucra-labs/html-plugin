@@ -1,9 +1,10 @@
+// HTML插件 / HTML Plugin v1.1.1 · MIT License · © 2026 INYOUCRA · https://github.com/lengyangyang/html-plugin
 (function () {
 'use strict';
 var W = window, D = document;
 if (W.__hp || W.__hpLib) return;
 var SPEC = 'hp/1';
-var VER = '1.1.0';
+var VER = '1.1.1';
 var OP = Object.prototype.hasOwnProperty;
 function has(o, k) { return OP.call(o, k); }
 function clone(x) { return JSON.parse(JSON.stringify(x)); }
@@ -16,12 +17,14 @@ var T = ZH ? {
 saved: '已保存', unsaved: '未保存', save: '保存', saving: '保存中…', failed: '保存失败',
 loading: '正在载入文件中的数据…', loadFail: '载入数据失败：',
 conflict: '这个浏览器里有本文件尚未保存的改动，但你打开的文件是另一个版本。\n\n确定 = 保留本机未保存的改动\n取消 = 使用文件里的数据（丢弃本机改动）',
-noStore: '这个浏览器禁止了本地存储，数据只能保存进文件，关闭前请先保存。'
+noStore: '这个浏览器禁止了本地存储，数据只能保存进文件，关闭前请先保存。',
+blocked: '存储被禁用'
 } : {
 saved: 'Saved', unsaved: 'Unsaved', save: 'Save', saving: 'Saving…', failed: 'Save failed',
 loading: 'Loading data stored in this file…', loadFail: 'Could not load data: ',
 conflict: 'This browser has unsaved changes to this document, but the file you opened is a different version.\n\nOK = keep the unsaved changes in this browser\nCancel = use the data in the file (discard local changes)',
-noStore: 'This browser blocks local storage. Changes live only in the file: save before closing.'
+noStore: 'This browser blocks local storage. Changes live only in the file: save before closing.',
+blocked: 'Storage blocked'
 };
 function b64(u8) {
 var s = '', C = 0x8000;
@@ -205,7 +208,13 @@ if (!dataEl || !RT_SRC) return;
 var FILE;
 try { FILE = JSON.parse(dataEl.textContent); } catch (e) { console.error('[hp] unreadable hp-data', e); return; }
 var SRC_BLOB = (D.getElementById('hp-src') || {}).textContent || '';
-var DOC = FILE.docId, PFX = '__hp:' + DOC + ':', SK = '__hp_state:' + DOC;
+function hash(str) {
+var h = 0x811c9dc5;
+for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+return (h + 0x100000000).toString(16).slice(1);
+}
+var DOC = FILE.docId, LK = DOC + '.' + hash(location.protocol + '//' + location.host + location.pathname);
+var PFX = '__hp:' + LK + ':', SK = '__hp_state:' + LK;
 var realLS = null;
 try { realLS = W.localStorage; realLS.getItem(SK); } catch (e) { realLS = null; }
 function loadState() { try { return JSON.parse(realLS.getItem(SK)); } catch (e) { return null; } }
@@ -217,6 +226,7 @@ catch (e) { if (!stateWarned) { stateWarned = true; console.warn('[hp] could not
 }
 var fileIdb = (FILE.idb || []).map(function (d) { return d.name; });
 var st = loadState(), state, mem, needRestore = false;
+var idbStale = !IDBF && fileIdb.length > 0;
 if (st && st.dirty && (st.baseRev === FILE.rev || confirm(T.conflict))) {
 state = st; state.baseRev = FILE.rev; mem = st.ls || {}; state.ls = mem;
 } else {
@@ -227,7 +237,7 @@ mem = clone(FILE.ls || {});
 state = { baseRev: FILE.rev, dirty: false, ls: mem, idbRev: needRestore ? null : FILE.rev, idbNames: all };
 }
 if (needRestore) {
-if (!realLS) { console.warn('[hp] storage blocked, IndexedDB data not restored'); }
+if (!realLS) { idbStale = true; console.warn('[hp] storage blocked, IndexedDB data not restored'); }
 else {
 var rk = '__hp_reload:' + DOC, tries = 0;
 try { tries = +sessionStorage.getItem(rk) || 0; } catch (e) {}
@@ -346,7 +356,8 @@ tx.onerror = tx.onabort = function () { db.close(); res(null); };
 }
 var canFS = typeof W.showSaveFilePicker === 'function';
 async function ensureHandle(gesture) {
-if (!handle) handle = await handleOp('readonly', function (s) { return s.get(DOC); });
+if (!handle) handle = await handleOp('readonly', function (s) { return s.get(LK); });
+if (handle && handle.name !== fileName()) handle = null;
 if (handle) {
 var p = 'denied';
 try { p = await handle.queryPermission({ mode: 'readwrite' }); } catch (e) {}
@@ -362,14 +373,16 @@ if (e && e.name === 'AbortError') throw e;
 canFS = false; return null;
 }
 var h = handle;
-handleOp('readwrite', function (s) { return s.put(h, DOC); });
+if (h.name !== fileName()) { handle = null; return { once: h }; }
+handleOp('readwrite', function (s) { return s.put(h, LK); });
 return handle;
 }
 if (canFS) ensureHandle(false).then(function (h) { if (h) { autoOK = true; if (state.dirty) changed(); } }, function () {});
 var srcCache = null;
 async function build() {
 var dbs = [];
-if (IDBF) {
+if (idbStale) dbs = clone(FILE.idb || []);
+else if (IDBF) {
 await new Promise(function (r) { setTimeout(r, 0); });
 dbs = (await Promise.all(state.idbNames.map(function (n) { return dumpDb(PFX + n, n); }))).filter(Boolean);
 }
@@ -387,7 +400,8 @@ if (!h && canFS) return 'need-gesture';
 var c0 = chg;
 ui('saving');
 var b = await build();
-if (h) { var w = await h.createWritable(); await w.write(b.text); await w.close(); autoOK = true; }
+if (h && h.once) { var w1 = await h.once.createWritable(); await w1.write(b.text); await w1.close(); }
+else if (h) { var w = await h.createWritable(); await w.write(b.text); await w.close(); autoOK = true; }
 else download(b.text, fileName());
 FILE = b.data;
 state.baseRev = b.data.rev; state.idbRev = b.data.rev;
@@ -417,9 +431,9 @@ css.textContent = [
 'background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #d7efe6;border-radius:14px;',
 'padding:6px 6px 6px 12px;box-shadow:0 1px 2px rgba(16,60,50,.06),0 8px 24px rgba(16,60,50,.12)}',
 '.d{width:7px;height:7px;border-radius:50%;background:#2fbf9b;flex:none;box-shadow:0 0 0 3px rgba(47,191,155,.18)}',
-'.b.u .d{background:#f5a524;box-shadow:0 0 0 3px rgba(245,165,36,.2)}.b.e .d{background:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.2)}',
+'.b.u .d,.b.w .d{background:#f5a524;box-shadow:0 0 0 3px rgba(245,165,36,.2)}.b.e .d{background:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.2)}',
 '.t{display:none;color:#6a7a76;white-space:nowrap}',
-'.b:hover .t,.b.u .t,.b.e .t,.b.s .t{display:inline}',
+'.b:hover .t,.b.u .t,.b.e .t,.b.s .t,.b.w .t{display:inline}',
 'button{font:inherit;font-weight:600;color:#fff;background:#2fbf9b;border:0;border-radius:9px;padding:7px 14px;cursor:pointer;',
 'box-shadow:inset 0 -1px 0 rgba(0,0,0,.1);transition:background .15s}',
 'button:hover{background:#1f9e7f}'
@@ -444,6 +458,7 @@ if (mode === 'saving' || saving) { cls += ' s'; txt.textContent = T.saving; }
 else if (failed) { cls += ' e'; txt.textContent = T.failed; }
 else if (state.dirty) { cls += ' u'; txt.textContent = T.unsaved; }
 else txt.textContent = T.saved + (lastSaved ? ' ' + pad(lastSaved.getHours()) + ':' + pad(lastSaved.getMinutes()) : '');
+if (!realLS && !saving) { txt.textContent += ' · ' + T.blocked; cls += ' w'; b.title = T.noStore; }
 b.className = cls;
 host.setAttribute('data-state', state.dirty ? 'unsaved' : 'saved');
 }
@@ -463,6 +478,6 @@ W.__hp = {
 spec: SPEC, docId: DOC,
 save: function () { return save(true); },
 download: function () { return save(true, true); },
-info: function () { return { plugin: VER, version: FILE.version, rev: FILE.rev, dirty: state.dirty, idbNames: state.idbNames.slice(), autosave: autoOK }; }
+info: function () { return { plugin: VER, version: FILE.version, rev: FILE.rev, dirty: state.dirty, idbNames: state.idbNames.slice(), autosave: autoOK, idbPrefix: PFX, storage: !!realLS }; }
 };
 })();

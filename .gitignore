@@ -3,3 +3,4 @@ tests/out-ledger/
 __pycache__/
 *.pyc
 .DS_Store
+tests/out-safety/

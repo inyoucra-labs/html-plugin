@@ -4,7 +4,7 @@
 
 **让 HTML 像 PPT 或 PDF 一样，数据跟着文件走，支持换设备、转发使用。**
 
-由 [INYOUCRA](https://inyoucra.com) 出品 · MIT 开源 · 纯本地运行，数据不上传 · 当前版本 [v1.1.0](CHANGELOG.md)
+由 [INYOUCRA](https://inyoucra.com) 出品 · MIT 开源 · 纯本地运行，数据不上传 · 当前版本 [v1.1.1](CHANGELOG.md)
 
 👉 **安装页：<https://lengyangyang.github.io/html-plugin/>** · [English install page](https://lengyangyang.github.io/html-plugin/en/)
 
@@ -56,10 +56,12 @@ Chrome、Edge、Safari 已在电脑上真机走完整流程（安装 → 转换 
 
 ## 原理
 
-- 转换时，插件把页面现在的 `localStorage` 和 `IndexedDB` 数据、原始 HTML 源码，以及一小段运行脚本（约 21 KB），一起写进新文件。
+- 转换时，插件把页面现在的 `localStorage` 和 `IndexedDB` 数据、原始 HTML 源码，以及一小段运行脚本（约 23 KB），一起写进新文件。
 - 新文件打开时，这段脚本最先运行：把文件里的数据交给页面，页面以为还在读浏览器存储；页面写入的改动先暂存在本机，点「保存」时写回文件。
 - 文件内保存时从原始源码重新组装，不会把脚本运行后生成的内容重复写进去。
-- 同一浏览器里的多个文件各自隔离，互不串数据；同一文件在别处改过时，会提示选择用哪一份。
+- 同一浏览器里的多个文件各自隔离，互不串数据；同一个文件的复制品放在不同位置，也各算各的，不会互相覆盖。
+- 文件被换成另一个版本、而本机还有未保存的改动时，会提示选择用哪一份。
+- 浏览器禁止了本地存储时，右下角会显示「存储被禁用」，保存时文件里原有的数据库数据会原样保留。
 
 文件格式见 [docs/FORMAT.md](docs/FORMAT.md)。
 
@@ -67,8 +69,9 @@ Chrome、Edge、Safari 已在电脑上真机走完整流程（安装 → 转换 
 
 - 只保存 `localStorage` 和 `IndexedDB`；`sessionStorage`、Cookie、服务器上的数据不在范围内。
 - 转换时要选「同一个原文件」，选成旧版本会生成旧页面。
+- 在网站上使用时，网站可能把登录信息存在本地存储里，所以网站上的数据默认都不勾选，名字像登录信息的项目也默认不勾选。勾选的数据会写进文件，发给别人时会一起发出去。
 - 页面如果自己限制了脚本（严格的 CSP），插件可能无法运行。
-- 书签代码约 32 KB，个别浏览器对书签长度有限制时可能无法添加。
+- 书签代码约 37 KB，个别浏览器对书签长度有限制时可能无法添加。
 
 ## 校验书签代码
 
@@ -85,6 +88,8 @@ curl -sL https://github.com/lengyangyang/html-plugin/releases/latest/download/bo
 - 当前版本写在 `VERSION` 文件里，转换弹窗右上角、文件内保存按钮的悬停提示都会显示版本号。
 - 文件里的 `hp-data.gen` 记录生成它的插件版本，方便排查问题。
 - 已转换的文件会一直使用转换时的运行脚本，新版本发布后不会自动替换，旧文件照常可用。
+- 想让旧文件用上新版：打开旧文件，点一下书签栏上的「HTML插件」，会提示升级；升级会下载一个带全部数据（包括未保存的改动）的新文件，用它替换旧文件即可。书签本身要先从安装页换成新版。
+- 写进文件的脚本第一行注明了项目名、版本、协议和项目地址。
 
 ## 开发
 
@@ -108,8 +113,9 @@ python3 build.py        # 生成 dist/（书签、安装页、SHA256SUMS）和 d
 
 ```bash
 pip install playwright && playwright install chromium webkit
-python3 tests/test_e2e.py      # 27 项
-python3 tests/test_ledger.py   # 8 项
+python3 tests/test_e2e.py      # 28 项：完整流程
+python3 tests/test_ledger.py   # 8 项：真实使用场景
+python3 tests/test_safety.py   # 27 项：复制品、另存为、禁用存储、默认勾选、旧版升级
 ```
 
 每次推送和 Pull Request，GitHub Actions 都会自动构建并跑全部测试，同时检查 `dist/`、`docs/` 是否已用最新源码重新构建。Playwright 只用于测试和录制演示，不会进入插件或生成的文件。
@@ -144,15 +150,17 @@ Made by [INYOUCRA](https://inyoucra.com) · MIT licensed · runs entirely on you
 2. Open the HTML you use, click the bookmark, tick the data to keep, then pick **the same file** you have open. The browser downloads a new self-contained file; use that one from now on.
 3. Edit as usual and click "保存" (Save) in the bottom-right corner. In Chrome/Edge the file can be overwritten in place and then autosaves; other browsers download a fresh copy.
 
-**How it works.** The converter writes the page's current storage, its original source and a ~21 KB runtime into the new file. When the file opens, the runtime runs first and serves the embedded data to the page through `localStorage` / `IndexedDB`; Save rebuilds the file from the original source plus the current data. See [docs/FORMAT.md](docs/FORMAT.md).
+**How it works.** The converter writes the page's current storage, its original source and a ~23 KB runtime into the new file. When the file opens, the runtime runs first and serves the embedded data to the page through `localStorage` / `IndexedDB`; Save rebuilds the file from the original source plus the current data. See [docs/FORMAT.md](docs/FORMAT.md).
 
-**Tested** by hand end to end on desktop Chrome, Edge and Safari, plus 35 automated end-to-end checks on Chromium and WebKit that run in CI on every push. Firefox and mobile browsers are not tested yet.
+**Tested** by hand end to end on desktop Chrome, Edge and Safari, plus 63 automated end-to-end checks on Chromium and WebKit that run in CI on every push. Firefox and mobile browsers are not tested yet.
 
 **Build:** `python3 build.py` (standard library only). **Tests:** Playwright, see above.
 
 <a id="verify-the-bookmark"></a>**Verify the bookmark.** Each release publishes the SHA-256 of the bookmark code; the install page footer, the release `SHA256SUMS` and `dist/SHA256SUMS` must match:
 `curl -sL https://github.com/lengyangyang/html-plugin/releases/latest/download/bookmarklet.txt | shasum -a 256`
 
-**Version.** Shown in the convert dialog and in the Save button tooltip; `hp-data.gen` records which version wrote a file. A converted file keeps the runtime it was converted with; new releases do not replace it, and old files keep working.
+**Version.** Shown in the convert dialog and in the Save button tooltip; `hp-data.gen` records which version wrote a file. A converted file keeps the runtime it was converted with and keeps working. To upgrade an old file, open it and click the (updated) bookmark: it offers to download an upgraded file with all data, including unsaved changes.
+
+**Safety.** Copies of a file at different paths are kept apart and never save into each other. On websites nothing is checked by default in the converter, and keys that look like sign-in data are never checked by default, because checked data travels with the file. If the browser blocks storage, saving keeps the database data already in the file.
 
 **Feedback:** [Issues](https://github.com/lengyangyang/html-plugin/issues/new/choose) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
