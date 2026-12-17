@@ -2,6 +2,12 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [未发布] / Unreleased
+
+### 测试 / Tests
+- 旧版升级测试加入用真实 v1.1.1 运行时生成的文件（Chromium、WebKit），自动测试共 67 项。
+- 贡献说明和合并请求模板列出全部三个测试脚本；演示动图按 v1.1.2 重新录制。
+
 ## [1.1.2] - 2026-12-18
 
 ### 变更 / Changed

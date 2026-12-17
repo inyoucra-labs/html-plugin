@@ -115,7 +115,7 @@ python3 build.py        # 生成 dist/（书签、安装页、SHA256SUMS）和 d
 pip install playwright && playwright install chromium webkit
 python3 tests/test_e2e.py      # 28 项：完整流程
 python3 tests/test_ledger.py   # 8 项：真实使用场景
-python3 tests/test_safety.py   # 27 项：复制品、另存为、禁用存储、默认勾选、旧版升级
+python3 tests/test_safety.py   # 31 项：复制品、另存为、禁用存储、默认勾选、旧版升级
 ```
 
 每次推送和 Pull Request，GitHub Actions 都会自动构建并跑全部测试，同时检查 `dist/`、`docs/` 是否已用最新源码重新构建。Playwright 只用于测试和录制演示，不会进入插件或生成的文件。
@@ -152,7 +152,7 @@ Made by [INYOUCRA](https://inyoucra.com) · MIT licensed · runs entirely on you
 
 **How it works.** The converter writes the page's current storage, its original source and a ~23 KB runtime into the new file. When the file opens, the runtime runs first and serves the embedded data to the page through `localStorage` / `IndexedDB`; Save rebuilds the file from the original source plus the current data. See [docs/FORMAT.md](docs/FORMAT.md).
 
-**Tested** by hand end to end on desktop Chrome, Edge and Safari, plus 63 automated end-to-end checks on Chromium and WebKit that run in CI on every push. Firefox and mobile browsers are not tested yet.
+**Tested** by hand end to end on desktop Chrome, Edge and Safari, plus 67 automated end-to-end checks on Chromium and WebKit that run in CI on every push. Firefox and mobile browsers are not tested yet.
 
 **Build:** `python3 build.py` (standard library only). **Tests:** Playwright, see above.
 

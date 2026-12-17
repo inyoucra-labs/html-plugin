@@ -1,7 +1,7 @@
 """Safety checks: copies of a file, "save as" another name, browsers that block storage,
 what the converter checks by default, and upgrading files made by older versions.
 
-tests/pages/legacy/ holds files converted with the real v1.0.0 and v1.1.0 runtimes.
+tests/pages/legacy/ holds files converted with the real v1.0.0, v1.1.0 and v1.1.1 runtimes.
 Needs Playwright's full Chromium (the default `playwright install chromium` includes it).
 """
 import functools, http.server, importlib.util, json, pathlib, re, shutil, sys, tempfile, threading
@@ -160,7 +160,7 @@ def main():
                 return cr.new_context(accept_downloads=True)
             return pw.webkit.launch_persistent_context(tempfile.mkdtemp(dir=str(OUT)), accept_downloads=True)
         for engine in ("Chromium", "WebKit"):
-            for old in ("1.0.0", "1.1.0"):
+            for old in ("1.0.0", "1.1.0", "1.1.1"):
                 ctx = context(engine)
                 o = ctx.new_page(); o.goto((PAGES / "legacy" / f"notes-v{old}.html").as_uri())
                 o.wait_for_selector("body[data-n='1']", timeout=8000)
