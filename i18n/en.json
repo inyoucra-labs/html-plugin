@@ -1,0 +1,154 @@
+{
+  "lang": "en",
+  "title": "HTML Plugin · Keep HTML data inside the file",
+  "mob": "Please open this page on a <b>computer</b> to install: mobile browsers have no bookmarks bar. Converted files open fine on phones.",
+  "name": "HTML Plugin",
+  "langHref": "https://lengyangyang.github.io/html-plugin/",
+  "langCode": "zh",
+  "langLabel": "中文",
+  "h1": "Make HTML work like a PPT or PDF: <span class=\"l2\">the data travels with the file.</span><span class=\"s\">Switch devices, share it, nothing is lost.</span>",
+  "tags": [
+    "Free &amp; open source",
+    "Runs locally",
+    "No uploads",
+    "Nothing to install"
+  ],
+  "cmpA": "Plain HTML",
+  "cmpB": "With HTML Plugin",
+  "cmpRows": [
+    [
+      "Data lives in the browser, not in the file",
+      "Data is written into the HTML file itself"
+    ],
+    [
+      "Another computer or browser: data is gone",
+      "Opens with its data anywhere"
+    ],
+    [
+      "Send it and they get an empty template",
+      "They just open it, nothing to install"
+    ],
+    [
+      "Clearing the browser cache can wipe it",
+      "The data stays with the file"
+    ]
+  ],
+  "bar": "Bookmarks bar",
+  "way1": "Option 1 · Drag",
+  "way1d": "Drag it to your bookmarks bar",
+  "copy": "Copy the code",
+  "copied": "Copied",
+  "manual": "Please copy the code below",
+  "way2": "Option 2 · Add by hand",
+  "way2d": "<span class=\"nw\">Right-click the bar,</span> <span class=\"nw\">choose Add bookmark,</span><br><span class=\"nw\">name it HTML Plugin,</span> <span class=\"nw\">paste as the URL</span>",
+  "hint": "No bookmarks bar? See how to show it under “Supported browsers” below",
+  "stepsH": "How to use",
+  "phases": [
+    {
+      "t": "Install",
+      "f": "Once",
+      "steps": [
+        [
+          "Add bookmark",
+          "Drag or by hand"
+        ]
+      ],
+      "note": "No bookmarks bar? See “Supported browsers” below"
+    },
+    {
+      "t": "Convert",
+      "f": "Once per file",
+      "steps": [
+        [
+          "Open your file",
+          "The HTML you use"
+        ],
+        [
+          "Click <q>HTML Plugin</q>",
+          "On bookmarks bar"
+        ],
+        [
+          "Pick same file",
+          "After ticking data"
+        ],
+        [
+          "Get new file",
+          "Use it from now on"
+        ]
+      ],
+      "note": "Pick the very same file: an older version gives you an older page. The original file is not changed.",
+      "warn": true
+    },
+    {
+      "t": "Daily use",
+      "f": "No bookmark",
+      "steps": [
+        [
+          "Click <q>Save</q>",
+          "Bottom-right corner"
+        ],
+        [
+          "Share the latest",
+          "Device or friend"
+        ],
+        [
+          "Just open it",
+          "Nothing to install"
+        ]
+      ],
+      "note": "How saving works in each browser: see “Supported browsers” below"
+    }
+  ],
+  "demoH": "Try it with an example",
+  "demo1": "Example ledger (original)",
+  "demo1d": "Open it, add a few entries, then convert it",
+  "demo2": "Already converted example",
+  "demo2d": "Has data inside; open it in another browser",
+  "brH": "Supported browsers",
+  "brCol1": "Browser",
+  "brCol2": "Status",
+  "brCol3": "If the bookmarks bar is hidden",
+  "brCol4": "Saving",
+  "brRows": [
+    [
+      "Chrome (desktop)",
+      "ok",
+      "Tested",
+      "⋮ menu → Bookmarks and lists → Show bookmarks bar",
+      "Overwrites the file in place, then autosaves"
+    ],
+    [
+      "Edge (desktop)",
+      "ok",
+      "Tested",
+      "… menu → Favorites → Show favorites bar",
+      "Overwrites the file in place, then autosaves"
+    ],
+    [
+      "Safari (Mac)",
+      "ok",
+      "Tested",
+      "View menu → Show Favorites Bar",
+      "Downloads a fresh copy each time; replace the old one"
+    ],
+    [
+      "Firefox (desktop)",
+      "un",
+      "Not tested",
+      "Right-click the tab strip → tick Bookmarks Toolbar",
+      "Downloads a fresh copy each time; replace the old one"
+    ],
+    [
+      "Mobile browsers",
+      "no",
+      "Cannot install",
+      "No bookmarks bar on phones; convert on a computer",
+      "Viewing works; saving not tested"
+    ]
+  ],
+  "brNote": "Converted files need no plugin: they open with their data in Chrome, Edge and Safari.",
+  "made": "Made by <a href=\"https://inyoucra.com\" target=\"_blank\" rel=\"noopener\">INYOUCRA</a> · <a href=\"https://github.com/lengyangyang/html-plugin\" target=\"_blank\" rel=\"noopener\">Open source (MIT)</a>",
+  "sumLabel": "Bookmark code SHA-256:",
+  "sumAnchor": "verify-the-bookmark",
+  "sumHow": "How to verify"
+}

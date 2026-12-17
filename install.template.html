@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HTML插件 · 让 HTML 数据跟着文件走</title>
+<title>{{title}}</title>
 <style>
   :root{
     --mint:#2fbf9b; --mint-d:#1f9e7f; --mint-dd:#0f6b55; --mint-l:#e8f8f2; --mint-ll:#f4fcf9; --mint-b:#c9eee0;
@@ -113,88 +113,87 @@
   @keyframes land{0%,52%{opacity:0;transform:translateY(8px) scale(.96)}62%,90%{opacity:1;transform:none}100%{opacity:0}}
   @media (prefers-reduced-motion:reduce){#dot{display:none}.slot b{animation:none;opacity:1}}
   @media (max-width:480px){main{padding-top:32px}h1{font-size:22px}.card{padding:24px 16px 20px}.btn{font-size:15px}.ph:nth-child(n+4){display:none}.slot{width:112px;margin-right:0}.bar{height:56px;padding-top:8px}.cap{font-size:12.5px}main{padding:32px 14px 32px}.ps{grid-template-columns:minmax(0,1fr);padding:18px 16px;gap:12px}.ps header{grid-row:auto;padding-top:0}.ps ol{grid-template-columns:minmax(0,1fr);gap:8px}.ps li{height:auto;min-height:56px}.ps li+li::after{display:none}.tr{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 16px}.tr:first-child{display:none}.tr:nth-child(2){border-top:0}.tr .c{grid-column:1/-1;font-size:13px}.tr .c:last-child{color:var(--sub)}.hero{text-align:left}.tags{justify-content:flex-start}.cmp{padding:4px 16px}.row{grid-template-columns:minmax(0,1fr);gap:6px}.row .ar{display:none}.row.hd{display:none}.row.hd+.row{border-top:0}h1 .l2{display:block}.tags{gap:6px}.tags span{font-size:11.5px;padding:2px 9px}.row .a,.row .b{font-size:13.5px}}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+  .lang{font-size:13px;color:var(--mint-d);text-decoration:none;border:1px solid var(--mint-b);background:#fff;border-radius:999px;padding:3px 12px}
+  .lang:hover{background:var(--mint-ll)}
+  .brand em{font-style:normal;font-weight:500;color:var(--mint-d);opacity:.75;margin-left:4px}
+  .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .dl{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:border-color .15s,background .15s}
+  .dl:hover{border-color:var(--mint);background:var(--mint-ll)}
+  .dl i{flex:none;width:38px;height:38px;border-radius:11px;background:var(--mint-l);display:grid;place-items:center}
+  .dl b{display:block;font-size:14.5px}.dl small{display:block;font-size:12.5px;color:var(--sub)}
+  html[lang=en] .ps li{white-space:normal;height:auto;min-height:64px}
+  @media (min-width:941px){html[lang=en] .ps{grid-template-columns:160px minmax(0,1fr)}}
+  html[lang=en] .ps li b{font-size:13.5px}
+  html[lang=en] .ps li q{quotes:"\201C" "\201D"}
+  .sum{font:11.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute);word-break:break-all;margin-top:10px}
+  .sum a{font-family:inherit}
+  @media (max-width:480px){.demo{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <main>
   <div class="mob" id="mob">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-    <span>请在<b>电脑</b>上打开这个页面安装，手机浏览器没有书签栏。转换好的文件在手机上可以正常打开。</span>
+    <span>{{mob}}</span>
   </div>
 
   <div class="hero">
-  <span class="brand"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></i>HTML插件</span>
-  <h1>让 HTML 像PPT或 PDF 一样，<span class="l2">数据跟着文件走，</span><span class="s">支持换设备、转发使用。</span></h1>
-  <div class="tags"><span>开源免费</span><span>全程本机运行</span><span>数据不上传</span><span>无需安装软件</span></div>
+  <div class="top"><span class="brand"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></i>{{name}}<em>v{{VERSION}}</em></span><a class="lang" href="{{langHref}}" hreflang="{{langCode}}">{{langLabel}}</a></div>
+  <h1>{{h1}}</h1>
+  <div class="tags">{{tags}}</div>
   </div>
 
   <div class="cmp">
-    <div class="row hd"><div class="a">普通 HTML</div><div></div><div class="b">用了 HTML插件</div></div>
-    <div class="row"><div class="a">数据存在浏览器里，不在文件里</div><div class="ar">→</div><div class="b">数据直接写进 HTML 文件本身</div></div>
-    <div class="row"><div class="a">换电脑、换浏览器打开，数据是空的</div><div class="ar">→</div><div class="b">任何设备、任何浏览器打开都在</div></div>
-    <div class="row"><div class="a">发给别人，对方看到一个空模板</div><div class="ar">→</div><div class="b">对方直接打开，不用装任何东西</div></div>
-    <div class="row"><div class="a">清理浏览器缓存，数据可能就没了</div><div class="ar">→</div><div class="b">数据跟着文件走，不怕清缓存</div></div>
+    <div class="row hd"><div class="a">{{cmpA}}</div><div></div><div class="b">{{cmpB}}</div></div>
+{{cmpRows}}
   </div>
 
   <section class="card">
-    <div class="bar" aria-hidden="true"><span class="tag">书签栏</span><span class="ph"><i></i></span><span class="ph"><i></i></span><span class="ph"><i></i></span><span class="ph"><i></i></span><div class="slot" id="slot"><b>HTML插件</b></div></div>
+    <div class="bar" aria-hidden="true"><span class="tag">{{bar}}</span><span class="ph"><i></i></span><span class="ph"><i></i></span><span class="ph"><i></i></span><span class="ph"><i></i></span><div class="slot" id="slot"><b>{{name}}</b></div></div>
     <div class="gap"></div>
     <div class="pair">
       <div class="col">
-        <a class="btn drag" id="drag" href="{{HREF}}" draggable="true"><span class="grip"><i></i><i></i><i></i><i></i><i></i><i></i></span>HTML插件</a>
-        <p class="cap"><b>方式一 · 拖拽</b>按住拖拽至浏览器书签</p>
+        <a class="btn drag" id="drag" href="{{HREF}}" draggable="true"><span class="grip"><i></i><i></i><i></i><i></i><i></i><i></i></span>{{name}}</a>
+        <p class="cap"><b>{{way1}}</b>{{way1d}}</p>
       </div>
       <div class="col">
-        <button class="btn copy" id="copy" type="button">复制书签代码</button>
-        <p class="cap"><b>方式二 · 手动添加</b><span class="nw">书签栏右键「添加书签」</span><br><span class="nw">名称填 HTML插件，</span><wbr><span class="nw">网址处粘贴</span></p>
+        <button class="btn copy" id="copy" type="button">{{copy}}</button>
+        <p class="cap"><b>{{way2}}</b>{{way2d}}</p>
       </div>
     </div>
     <textarea id="raw" readonly onclick="this.select()">{{HREF}}</textarea>
     <svg id="path" aria-hidden="true"><path id="pp" d="" fill="none" stroke="#c9eee0" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/><circle id="dot" r="4" fill="#2fbf9b" stroke="rgba(47,191,155,.18)" stroke-width="8" opacity="0"><animateMotion dur="3.6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.55;1" calcMode="linear"><mpath href="#pp"/></animateMotion><animate attributeName="opacity" dur="3.6s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.1;.55;.62;1"/></circle></svg>
-    <p class="hint">浏览器顶部没有书签栏？看下方「支持的浏览器」里的打开方法</p>
+    <p class="hint">{{hint}}</p>
   </section>
 
-  <h2>使用步骤</h2>
+  <h2>{{stepsH}}</h2>
   <div class="phase">
-    <section class="ps"><header><em>1</em><div><b>安装</b><span>只做一次</span></div></header>
-      <ol><li><b>放进书签栏</b><small>拖拽或手动添加</small></li></ol>
-      <p class="note">书签栏不显示？看下方「支持的浏览器」</p></section>
-    <section class="ps"><header><em>2</em><div><b>转换</b><span>每个文件一次</span></div></header>
-      <ol>
-        <li><b>打开原文件</b><small>平时在用的 HTML</small></li>
-        <li><b>点<q>HTML插件</q></b><small>在浏览器书签栏</small></li>
-        <li><b>选同一个文件</b><small>勾选数据后选择</small></li>
-        <li><b>得到新文件</b><small>以后都用它</small></li>
-      </ol>
-      <p class="note w">一定要选同一个文件，选成旧版本会生成旧页面；原文件不会被改动</p></section>
-    <section class="ps"><header><em>3</em><div><b>日常使用</b><span>不用再点书签</span></div></header>
-      <ol>
-        <li><b>点<q>保存</q></b><small>改完点文件右下角</small></li>
-        <li><b>发最新那份</b><small>换设备或转发时</small></li>
-        <li><b>直接打开</b><small>对方不用安装</small></li>
-      </ol>
-      <p class="note">不同浏览器的保存方式，看下方「支持的浏览器」</p></section>
+{{phases}}
   </div>
 
-  <h2>支持的浏览器</h2>
-  <div class="tbl">
-    <div class="tr"><div>浏览器</div><div>状态</div><div>书签栏不显示时</div><div>保存方式</div></div>
-    <div class="tr"><div class="n">Chrome（电脑）</div><div><span class="ok">已实测</span></div><div class="c">右上角 ⋮ →「书签和清单」→「显示书签栏」</div><div class="c">可直接覆盖原文件，之后自动保存</div></div>
-    <div class="tr"><div class="n">Edge（电脑）</div><div><span class="ok">已实测</span></div><div class="c">右上角 … →「收藏夹」→「显示收藏夹栏」</div><div class="c">可直接覆盖原文件，之后自动保存</div></div>
-    <div class="tr"><div class="n">Safari（Mac）</div><div><span class="ok">已实测</span></div><div class="c">顶部菜单「显示」→「显示个人收藏栏」</div><div class="c">每次下载一份新文件，用它替换旧的</div></div>
-    <div class="tr"><div class="n">Firefox（电脑）</div><div><span class="un">未实测</span></div><div class="c">在标签栏空白处点右键 → 勾选「书签工具栏」</div><div class="c">每次下载一份新文件，用它替换旧的</div></div>
-    <div class="tr"><div class="n">手机浏览器</div><div><span class="no">不能安装</span></div><div class="c">手机没有书签栏，请在电脑上转换</div><div class="c">可以打开查看，保存未实测</div></div>
+  <h2>{{demoH}}</h2>
+  <div class="demo">
+    <a class="dl" href="{{SITE}}examples/ledger.html" download><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f9e7f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></i><span><b>{{demo1}}</b><small>{{demo1d}}</small></span></a>
+    <a class="dl" href="{{SITE}}examples/ledger-converted.html" download><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f9e7f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></i><span><b>{{demo2}}</b><small>{{demo2d}}</small></span></a>
   </div>
-  <p class="tnote">转换好的文件不用装插件，在 Chrome、Edge、Safari 打开都能看到数据。</p>
+
+  <h2>{{brH}}</h2>
+  <div class="tbl">
+    <div class="tr"><div>{{brCol1}}</div><div>{{brCol2}}</div><div>{{brCol3}}</div><div>{{brCol4}}</div></div>
+{{brRows}}
+  </div>
+  <p class="tnote">{{brNote}}</p>
 
   <footer>
-    <p class="made">由 <a href="https://inyoucra.com" target="_blank" rel="noopener">INYOUCRA</a> 出品 · <a href="https://github.com/lengyangyang/html-plugin" target="_blank" rel="noopener">开源代码（MIT）</a></p>
-    <p>Made by INYOUCRA. Drag “HTML插件” (HTML plugin) to your bookmarks bar, click it once on any HTML page to convert it, then save with the Save button inside the file.</p>
+    <p class="made">{{made}}</p>
+    <p class="sum">{{sumLabel}} <span id="sha">{{SHA}}</span> · <a href="https://github.com/lengyangyang/html-plugin#{{sumAnchor}}" target="_blank" rel="noopener">{{sumHow}}</a></p>
   </footer>
 </main>
 <script>
 (function () {
-  var ua = navigator.userAgent, mac = /Mac|iPhone|iPad/.test(navigator.platform || ua);
+  var ua = navigator.userAgent;
+  var mac = /Mac|iPhone|iPad/.test(navigator.platform || ua);
   var mobile = /iPhone|iPad|iPod|Android|Mobile/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (mobile) document.getElementById('mob').style.display = 'flex';
   document.querySelectorAll('a.btn').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
@@ -208,8 +207,9 @@
   }
   draw(); addEventListener('resize', draw); if (document.fonts) document.fonts.ready.then(draw);
   var cp = document.getElementById('copy'), raw = document.getElementById('raw'), code = document.getElementById('drag').getAttribute('href');
-  function done() { cp.textContent = '已复制'; cp.classList.add('ok'); setTimeout(function () { cp.textContent = '复制书签代码'; cp.classList.remove('ok'); }, 2000); }
-  function fallback() { raw.style.display = 'block'; raw.select(); try { if (document.execCommand('copy')) { done(); return; } } catch (e) {} cp.textContent = '请手动复制下面的代码'; }
+  var L = { copy: '{{copy}}', copied: '{{copied}}', manual: '{{manual}}' };
+  function done() { cp.textContent = L.copied; cp.classList.add('ok'); setTimeout(function () { cp.textContent = L.copy; cp.classList.remove('ok'); }, 2000); }
+  function fallback() { raw.style.display = 'block'; raw.select(); try { if (document.execCommand('copy')) { done(); return; } } catch (e) {} cp.textContent = L.manual; }
   cp.addEventListener('click', function () {
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, fallback); else fallback();
   });

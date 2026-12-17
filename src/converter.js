@@ -35,6 +35,7 @@ css.textContent = [
   '.p{background:#fff;border-radius:20px;max-width:500px;width:calc(100% - 32px);max-height:calc(100% - 32px);overflow:auto;padding:24px;',
   'box-shadow:0 24px 60px rgba(16,60,50,.25)}',
   'h2{margin:0 0 6px;font-size:19px;display:flex;align-items:center;gap:8px}',
+  'h2 small{margin-left:auto;font-size:12px;font-weight:500;color:#9aa8a5}',
   'h2::before{content:"";width:10px;height:10px;border-radius:50%;background:#2fbf9b;box-shadow:0 0 0 4px rgba(47,191,155,.18)}',
   'p{margin:6px 0;color:#6a7a76}.n{font-size:12px;color:#9aa8a5}',
   'ul{list-style:none;padding:0;margin:14px 0;max-height:240px;overflow:auto;border:1px solid #e6eeec;border-radius:12px}',
@@ -52,7 +53,8 @@ m.appendChild(p); sh.appendChild(css); sh.appendChild(m);
 function el(tag, cls, text) { var e = D.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function size(n) { return n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(1) + ' MB'; }
 function close() { host.remove(); }
-p.appendChild(el('h2', '', S.title));
+function head() { var h = el('h2', '', S.title); h.appendChild(el('small', '', 'v' + L.ver)); return h; }
+p.appendChild(head());
 var status = el('p', '', S.scanning); p.appendChild(status);
 
 var ls = [], dbs = [];
@@ -114,10 +116,10 @@ function row(it, label, meta) {
 }
 function go(text, name) {
   p.textContent = '';
-  p.appendChild(el('h2', '', S.title));
+  p.appendChild(head());
   var msg = el('p', '', S.working); p.appendChild(msg);
   var src = L.strip(text);
-  var data = { spec: L.spec, docId: L.rid(), rev: L.rid(), version: 1, savedAt: new Date().toISOString(), ls: {}, idb: [] };
+  var data = { spec: L.spec, gen: 'html-plugin ' + L.ver, docId: L.rid(), rev: L.rid(), version: 1, savedAt: new Date().toISOString(), ls: {}, idb: [] };
   ls.forEach(function (it) { if (it.on) data.ls[it.k] = it.v; });
   dbs.forEach(function (d) { if (d.on) { var c = Object.assign({}, d); delete c.on; data.idb.push(c); } });
   if (!/\.html?$/i.test(name)) name += '.html';

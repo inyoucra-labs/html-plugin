@@ -154,6 +154,15 @@ def main():
         check("autoIncrement continues after restore", got[-1].endswith("|4"), got)
         check("idb page reports db name without prefix", ci.evaluate("new Promise(r=>{var q=indexedDB.open('notesdb');q.onsuccess=()=>{r(q.result.name);q.result.close()}})") == "notesdb")
 
+        # the pre-built example: opens with its data and is NOT marked unsaved on first open
+        ex = ROOT / "docs" / "examples" / "ledger-converted.html"
+        for name, br in (("Chromium", cr), ("WebKit", wk)):
+            ep = br.new_context().new_page()
+            ep.goto(url(ex)); ep.wait_for_timeout(800)
+            check(f"{name}: example opens with its data", ep.inner_text("#total") == "3837.10", ep.inner_text("#total"))
+            check(f"{name}: fresh file is not marked unsaved", ep.evaluate("__hp.info().dirty") is False and ep.get_attribute("hp-badge", "data-state") == "saved")
+            ep.context.close()
+
         print(f"\nshowSaveFilePicker on file:// in Chromium: {has_fs}")
         cr.close(); wk.close()
     bad = [n for n, ok in results if not ok]

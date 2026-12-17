@@ -6,6 +6,7 @@
 var W = window, D = document;
 if (W.__hp || W.__hpLib) return;
 var SPEC = 'hp/1';
+var VER = '__HP_VERSION__';
 var OP = Object.prototype.hasOwnProperty;
 function has(o, k) { return OP.call(o, k); }
 function clone(x) { return JSON.parse(JSON.stringify(x)); }
@@ -207,7 +208,7 @@ var RT_EL = D.currentScript;
 var RT_SRC = RT_EL && RT_EL.id === 'hp-runtime' ? RT_EL.textContent : null;
 
 W.__hpLib = {
-  spec: SPEC, T: T, ZH: ZH, rid: rid, gz: gz, assemble: assemble, strip: strip,
+  spec: SPEC, ver: VER, T: T, ZH: ZH, rid: rid, gz: gz, assemble: assemble, strip: strip,
   dumpDb: dumpDb, listDbs: listDbs, download: download, fileName: fileName
 };
 
@@ -292,12 +293,28 @@ try { Object.defineProperty(W, 'localStorage', { configurable: true, enumerable:
 catch (e) { console.warn('[hp] could not take over localStorage', e); }
 
 // --- IndexedDB: namespaced per document, writes mark the document dirty ---
+var dn = null;
 function trackIdb(n) { if (state.idbNames.indexOf(n) < 0) { state.idbNames.push(n); saveState(); } }
+// only this document's databases count; the runtime's own __hp_handles store must not mark it unsaved
+function dbOf(x) {
+  try {
+    if (x instanceof IDBDatabase) return x;
+    if (x instanceof IDBObjectStore) return x.transaction.db;
+    if (W.IDBIndex && x instanceof IDBIndex) return x.objectStore.transaction.db;
+    if (W.IDBCursor && x instanceof IDBCursor) return dbOf(x.source);
+  } catch (e) {}
+  return null;
+}
+function mine(x) {
+  var d = dbOf(x); if (!d) return true;
+  var n = dn && dn.get ? dn.get.call(d) : d.name;
+  return String(n).indexOf(PFX) === 0;
+}
 function wrapDirty(p, ms) {
   ms.forEach(function (m) {
     var o = p && p[m];
     if (typeof o !== 'function') return;
-    p[m] = function () { var r = o.apply(this, arguments); if (!internal) changed(); return r; };
+    p[m] = function () { var r = o.apply(this, arguments); if (!internal && mine(this)) changed(); return r; };
   });
 }
 if (IDBF) {
@@ -313,7 +330,7 @@ if (IDBF) {
         .map(function (x) { return { name: x.name.slice(PFX.length), version: x.version }; });
     });
   };
-  var dn = Object.getOwnPropertyDescriptor(IDBDatabase.prototype, 'name');
+  dn = Object.getOwnPropertyDescriptor(IDBDatabase.prototype, 'name');
   if (dn && dn.get) Object.defineProperty(IDBDatabase.prototype, 'name', {
     configurable: true, enumerable: dn.enumerable,
     get: function () { var n = dn.get.call(this); return n.indexOf(PFX) === 0 ? n.slice(PFX.length) : n; }
@@ -378,7 +395,7 @@ async function build() {
     await new Promise(function (r) { setTimeout(r, 0); });
     dbs = (await Promise.all(state.idbNames.map(function (n) { return dumpDb(PFX + n, n); }))).filter(Boolean);
   }
-  var data = { spec: SPEC, docId: DOC, rev: rid(), version: (FILE.version || 0) + 1, savedAt: new Date().toISOString(), ls: clone(mem), idb: dbs };
+  var data = { spec: SPEC, gen: 'html-plugin ' + VER, docId: DOC, rev: rid(), version: (FILE.version || 0) + 1, savedAt: new Date().toISOString(), ls: clone(mem), idb: dbs };
   if (srcCache === null) srcCache = await ungz(SRC_BLOB);
   return { data: data, text: assemble(srcCache, RT_SRC, data, SRC_BLOB) };
 }
@@ -432,6 +449,7 @@ function mountUI() {
     'button:hover{background:#1f9e7f}'
   ].join('');
   var b = D.createElement('div'); b.className = 'b'; b.setAttribute('part', 'badge');
+  b.title = (ZH ? 'HTML插件 v' : 'HTML Plugin v') + VER;
   dot = D.createElement('span'); dot.className = 'd';
   txt = D.createElement('span'); txt.className = 't';
   btn = D.createElement('button'); btn.type = 'button'; btn.textContent = T.save;
@@ -471,6 +489,6 @@ W.__hp = {
   spec: SPEC, docId: DOC,
   save: function () { return save(true); },
   download: function () { return save(true, true); },
-  info: function () { return { version: FILE.version, rev: FILE.rev, dirty: state.dirty, idbNames: state.idbNames.slice(), autosave: autoOK }; }
+  info: function () { return { plugin: VER, version: FILE.version, rev: FILE.rev, dirty: state.dirty, idbNames: state.idbNames.slice(), autosave: autoOK }; }
 };
 })();

@@ -1,12 +1,16 @@
 # HTML插件
 
+[![test](https://github.com/lengyangyang/html-plugin/actions/workflows/test.yml/badge.svg)](https://github.com/lengyangyang/html-plugin/actions/workflows/test.yml) [![release](https://img.shields.io/github/v/release/lengyangyang/html-plugin)](https://github.com/lengyangyang/html-plugin/releases/latest) [![license](https://img.shields.io/badge/license-MIT-2fbf9b)](LICENSE)
+
 **让 HTML 像 PPT 或 PDF 一样，数据跟着文件走，支持换设备、转发使用。**
 
-由 [INYOUCRA](https://inyoucra.com) 出品 · MIT 开源 · 纯本地运行，数据不上传 · 当前版本 [v1.0.0](CHANGELOG.md)
+由 [INYOUCRA](https://inyoucra.com) 出品 · MIT 开源 · 纯本地运行，数据不上传 · 当前版本 [v1.1.0](CHANGELOG.md)
 
-👉 **安装页：<https://lengyangyang.github.io/html-plugin/>**
+👉 **安装页：<https://lengyangyang.github.io/html-plugin/>** · [English install page](https://lengyangyang.github.io/html-plugin/en/)
 
 [English](#english) below.
+
+![演示：转换后换个浏览器打开，数据还在](docs/demo.png)
 
 ---
 
@@ -32,6 +36,11 @@
    3. 点「选择原 HTML 文件并生成」，选择**刚才打开的同一个文件**；
    4. 浏览器下载一个新文件，以后都用它。原文件不会被改动。
 3. **日常使用**：打开新文件，改完点右下角的「保存」。换设备或发给别人时，发最新保存的那份，对方直接打开就能看到数据，不用安装任何东西。
+
+## 先用示例试一试
+
+- [示例记账本（原文件）](https://lengyangyang.github.io/html-plugin/examples/ledger.html)：一个普通的 HTML，记几笔，再用插件转换。
+- [已转换好的示例](https://lengyangyang.github.io/html-plugin/examples/ledger-converted.html)：里面已有数据，下载后换个浏览器打开也还在。
 
 ## 支持的浏览器
 
@@ -59,33 +68,51 @@ Chrome、Edge、Safari 已在电脑上真机走完整流程（安装 → 转换 
 - 只保存 `localStorage` 和 `IndexedDB`；`sessionStorage`、Cookie、服务器上的数据不在范围内。
 - 转换时要选「同一个原文件」，选成旧版本会生成旧页面。
 - 页面如果自己限制了脚本（严格的 CSP），插件可能无法运行。
-- 书签代码约 31 KB，个别浏览器对书签长度有限制时可能无法添加。
+- 书签代码约 32 KB，个别浏览器对书签长度有限制时可能无法添加。
+
+## 校验书签代码
+
+书签代码会在你打开的页面上运行，所以每个版本都公布它的 SHA-256。安装页底部显示的值、发布页的 `SHA256SUMS`、仓库里 `dist/SHA256SUMS` 三处应当一致：
+
+```bash
+curl -sL https://github.com/lengyangyang/html-plugin/releases/latest/download/bookmarklet.txt | shasum -a 256
+```
+
+手动添加书签时，可以先把复制到的代码存成 `bookmarklet.txt` 再算一次，结果相同就说明代码没有被改过。
+
+## 版本
+
+- 当前版本写在 `VERSION` 文件里，转换弹窗右上角、文件内保存按钮的悬停提示都会显示版本号。
+- 文件里的 `hp-data.gen` 记录生成它的插件版本，方便排查问题。
+- 已转换的文件会一直使用转换时的运行脚本，新版本发布后不会自动替换，旧文件照常可用。
 
 ## 开发
 
 不依赖任何第三方库，构建只用 Python 标准库：
 
 ```bash
-python3 build.py        # 生成 dist/ 和 docs/index.html（GitHub Pages 安装页）
+python3 build.py        # 生成 dist/（书签、安装页、SHA256SUMS）和 docs/（GitHub Pages 网站、示例）
 ```
 
 | 路径 | 内容 |
 |---|---|
 | `src/runtime.js` | 写进每个文件里的运行脚本 |
 | `src/converter.js` | 书签本体：转换对话框 |
-| `install.template.html` | 安装页模板 |
-| `dist/` | 构建结果：`bookmarklet.txt`（书签网址）、`hp-runtime.js`、`install.html` |
+| `install.template.html`、`i18n/` | 安装页模板和中英文文字 |
+| `examples/` | 示例页面；构建时同时生成「已转换」版本 |
+| `dist/` | 构建结果：`bookmarklet.txt`（书签网址）、`hp-runtime.js`、`install.html`、`install.en.html`、`SHA256SUMS` |
+| `tools/make_demo.py` | 在浏览器里真实运行一遍，录制 `docs/demo.png` 演示动图 |
 | `tests/` | 端到端测试 |
 
 测试用 [Playwright](https://playwright.dev/python/) 驱动真实的 Chromium 和 WebKit 内核，走完整流程（转换 → 换浏览器打开 → 修改 → 保存 → 再打开）：
 
 ```bash
 pip install playwright && playwright install chromium webkit
-python3 tests/test_e2e.py      # 23 项
+python3 tests/test_e2e.py      # 27 项
 python3 tests/test_ledger.py   # 8 项
 ```
 
-Playwright 只用于测试，不会进入插件或生成的文件。
+每次推送和 Pull Request，GitHub Actions 都会自动构建并跑全部测试，同时检查 `dist/`、`docs/` 是否已用最新源码重新构建。Playwright 只用于测试和录制演示，不会进入插件或生成的文件。
 
 ## 反馈与参与
 
@@ -108,7 +135,7 @@ Playwright 只用于测试，不会进入插件或生成的文件。
 
 Made by [INYOUCRA](https://inyoucra.com) · MIT licensed · runs entirely on your machine, nothing is uploaded.
 
-**Install page: <https://lengyangyang.github.io/html-plugin/>**
+**Install page: <https://lengyangyang.github.io/html-plugin/en/>** · Try the [example ledger](https://lengyangyang.github.io/html-plugin/examples/ledger.html) or the [already converted one](https://lengyangyang.github.io/html-plugin/examples/ledger-converted.html).
 
 **Why.** HTML pages (often AI-generated) are great for slides, tables and trackers, but whatever you type into them lives in the browser's `localStorage` / `IndexedDB`, not in the file. Open the file on another computer, in another browser, or send it to a colleague, and the data is gone.
 
@@ -119,8 +146,13 @@ Made by [INYOUCRA](https://inyoucra.com) · MIT licensed · runs entirely on you
 
 **How it works.** The converter writes the page's current storage, its original source and a ~21 KB runtime into the new file. When the file opens, the runtime runs first and serves the embedded data to the page through `localStorage` / `IndexedDB`; Save rebuilds the file from the original source plus the current data. See [docs/FORMAT.md](docs/FORMAT.md).
 
-**Tested** by hand end to end on desktop Chrome, Edge and Safari, plus 31 automated end-to-end checks on Chromium and WebKit. Firefox and mobile browsers are not tested yet.
+**Tested** by hand end to end on desktop Chrome, Edge and Safari, plus 35 automated end-to-end checks on Chromium and WebKit that run in CI on every push. Firefox and mobile browsers are not tested yet.
 
 **Build:** `python3 build.py` (standard library only). **Tests:** Playwright, see above.
+
+<a id="verify-the-bookmark"></a>**Verify the bookmark.** Each release publishes the SHA-256 of the bookmark code; the install page footer, the release `SHA256SUMS` and `dist/SHA256SUMS` must match:
+`curl -sL https://github.com/lengyangyang/html-plugin/releases/latest/download/bookmarklet.txt | shasum -a 256`
+
+**Version.** Shown in the convert dialog and in the Save button tooltip; `hp-data.gen` records which version wrote a file. A converted file keeps the runtime it was converted with; new releases do not replace it, and old files keep working.
 
 **Feedback:** [Issues](https://github.com/lengyangyang/html-plugin/issues/new/choose) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)

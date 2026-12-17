@@ -1,0 +1,32 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build is up to date
+        run: |
+          python3 build.py
+          git diff --exit-code || { echo "::error::dist/ or docs/ is out of date: run python3 build.py and commit the result"; exit 1; }
+      - name: Install Playwright (tests only)
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium webkit
+      - name: End-to-end tests
+        run: |
+          python tests/test_e2e.py
+          python tests/test_ledger.py
