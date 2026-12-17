@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Notes IDB</title></head>
+<body>
+<input id="t"><button id="add">Add</button>
+<ul id="list"></ul>
+<script>
+var db;
+var req = indexedDB.open('notesdb', 2);
+req.onupgradeneeded = function(){ var d=req.result; var s=d.createObjectStore('notes',{keyPath:'id',autoIncrement:true}); s.createIndex('tag','tag'); };
+req.onsuccess = function(){ db=req.result; render(); };
+function render(){ var out=[]; var tx=db.transaction('notes'); tx.objectStore('notes').openCursor().onsuccess=function(e){ var c=e.target.result;
+  if(c){ out.push(c.value); c.continue(); } else { var ul=document.getElementById('list'); ul.innerHTML='';
+    out.forEach(function(n){ var li=document.createElement('li'); li.textContent=n.text+'|'+n.tag+'|'+(n.at instanceof Date)+'|'+(n.blob?n.blob.size:0)+'|'+n.id; ul.appendChild(li); });
+    document.body.setAttribute('data-n', out.length); } }; }
+document.getElementById('add').onclick=function(){ var v=document.getElementById('t').value;
+  var tx=db.transaction('notes','readwrite'); tx.objectStore('notes').add({text:v, tag:'t'+v.length, at:new Date(), blob:new Blob(['x'.repeat(v.length*10)])});
+  tx.oncomplete=function(){ document.getElementById('t').value=''; render(); }; };
+</script>
+</body></html>

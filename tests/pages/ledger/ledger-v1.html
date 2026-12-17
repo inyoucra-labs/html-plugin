@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>记账本 v1</title>
+<style>body{font-family:Georgia,serif;margin:30px} .row{display:flex;gap:8px;margin:4px 0}</style>
+</head>
+<body>
+<h1>记账本</h1>
+<div class="row"><input id="amt" type="number" value="0"><span>SGD</span></div>
+<div class="row"><input id="note" placeholder="备注"><button id="add">记一笔</button></div>
+<p>合计：<b id="total">0</b></p>
+<ul id="list"></ul>
+<script type="module">
+  const KEY = 'ledger-v1-old';
+  const DEFAULTS = { rate: 3.2, entries: [{ amt: 100, note: '示例' }] };
+  let state;
+  try { state = JSON.parse(localStorage.getItem(KEY)); } catch { state = null; }
+  if (!state) {
+    // migrate from v1 if present, else refill defaults
+    const old = localStorage.getItem('ledger-v1');
+    state = old ? { rate: 3.2, entries: JSON.parse(old) } : structuredClone(DEFAULTS);
+    localStorage.setItem(KEY, JSON.stringify(state));
+  }
+  const $ = (id) => document.getElementById(id);
+  const persist = () => localStorage.setItem(KEY, JSON.stringify(state));
+  function render() {
+    $('list').innerHTML = state.entries.map(e => `<li>${e.amt}|${e.note}</li>`).join('');
+    $('total').textContent = state.entries.reduce((a, e) => a + e.amt, 0);
+  }
+  $('add').addEventListener('click', () => {
+    state.entries.push({ amt: Number($('amt').value), note: $('note').value });
+    persist(); render();
+  });
+  $('amt').addEventListener('input', () => { state.draft = $('amt').value; persist(); });
+  if (state.draft) $('amt').value = state.draft;
+  render();
+</script>
+</body>
+</html>

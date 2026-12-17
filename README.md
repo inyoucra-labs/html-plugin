@@ -1,0 +1,117 @@
+# HTML插件
+
+**让 HTML 像 PPT 或 PDF 一样，数据跟着文件走，支持换设备、转发使用。**
+
+由 [INYOUCRA](https://inyoucra.com) 出品 · MIT 开源 · 纯本地运行，数据不上传
+
+👉 **安装页：<https://lengyangyang.github.io/html-plugin/>**
+
+[English](#english) below.
+
+---
+
+## 解决什么问题
+
+用 HTML 做演示、表格、记账、待办，往往比 Office 好用。但页面里填的数据存在**浏览器**里，不在文件里：
+
+| 普通 HTML | 用了 HTML插件 |
+|---|---|
+| 数据存在浏览器里，不在文件里 | 数据直接写进 HTML 文件本身 |
+| 换电脑、换浏览器打开，数据是空的 | 任何设备、任何浏览器打开都在 |
+| 发给别人，对方看到一个空模板 | 对方直接打开，不用装任何东西 |
+| 清理浏览器缓存，数据可能就没了 | 数据跟着文件走，不怕清缓存 |
+
+现在的 HTML 大多是 AI 生成的成品，没法要求它们改写法。HTML插件 不改页面代码，直接把现有页面转换成「自带数据」的文件。
+
+## 怎么用
+
+1. **安装（只做一次）**：打开[安装页](https://lengyangyang.github.io/html-plugin/)，把「HTML插件」按钮拖到浏览器书签栏；拖不进去可以点「复制书签代码」手动添加。
+2. **转换（每个文件一次）**：
+   1. 用浏览器打开平时在用、数据都在的那个 HTML；
+   2. 点书签栏上的「HTML插件」，勾选要带走的数据；
+   3. 点「选择原 HTML 文件并生成」，选择**刚才打开的同一个文件**；
+   4. 浏览器下载一个新文件，以后都用它。原文件不会被改动。
+3. **日常使用**：打开新文件，改完点右下角的「保存」。换设备或发给别人时，发最新保存的那份，对方直接打开就能看到数据，不用安装任何东西。
+
+## 支持的浏览器
+
+| 浏览器 | 安装插件 | 保存方式 |
+|---|---|---|
+| Chrome（电脑） | 支持 | 可直接覆盖原文件，之后自动保存 |
+| Edge（电脑） | 支持 | 同上 |
+| Safari（Mac） | 支持 | 每次下载一份新文件，用它替换旧的 |
+| Firefox（电脑） | 未实测 | 每次下载一份新文件 |
+| 手机浏览器 | 不能安装（没有书签栏） | 可以打开查看，保存未实测 |
+
+转换好的文件不用装插件，在 Chrome、Edge、Safari 打开都能看到数据。
+
+## 原理
+
+- 转换时，插件把页面现在的 `localStorage` 和 `IndexedDB` 数据、原始 HTML 源码，以及一小段运行脚本（约 21 KB），一起写进新文件。
+- 新文件打开时，这段脚本最先运行：把文件里的数据交给页面，页面以为还在读浏览器存储；页面写入的改动先暂存在本机，点「保存」时写回文件。
+- 文件内保存时从原始源码重新组装，不会把脚本运行后生成的内容重复写进去。
+- 同一浏览器里的多个文件各自隔离，互不串数据；同一文件在别处改过时，会提示选择用哪一份。
+
+文件格式见 [docs/FORMAT.md](docs/FORMAT.md)。
+
+## 已知限制
+
+- 只保存 `localStorage` 和 `IndexedDB`；`sessionStorage`、Cookie、服务器上的数据不在范围内。
+- 转换时要选「同一个原文件」，选成旧版本会生成旧页面。
+- 页面如果自己限制了脚本（严格的 CSP），插件可能无法运行。
+- 书签代码约 31 KB，个别浏览器对书签长度有限制时可能无法添加。
+
+## 开发
+
+不依赖任何第三方库，构建只用 Python 标准库：
+
+```bash
+python3 build.py        # 生成 dist/ 和 docs/index.html（GitHub Pages 安装页）
+```
+
+| 路径 | 内容 |
+|---|---|
+| `src/runtime.js` | 写进每个文件里的运行脚本 |
+| `src/converter.js` | 书签本体：转换对话框 |
+| `install.template.html` | 安装页模板 |
+| `dist/` | 构建结果：`bookmarklet.txt`（书签网址）、`hp-runtime.js`、`install.html` |
+| `tests/` | 端到端测试 |
+
+测试用 [Playwright](https://playwright.dev/python/) 驱动真实的 Chromium 和 WebKit 内核，走完整流程（转换 → 换浏览器打开 → 修改 → 保存 → 再打开）：
+
+```bash
+pip install playwright && playwright install chromium webkit
+python3 tests/test_e2e.py      # 23 项
+python3 tests/test_ledger.py   # 8 项
+```
+
+Playwright 只用于测试，不会进入插件或生成的文件。
+
+## 协议
+
+[MIT](LICENSE) © INYOUCRA
+
+---
+
+<a id="english"></a>
+
+## English
+
+**HTML Plugin keeps an HTML page's data inside the file itself**, so it opens with its data intact on any device, in any browser, and when you send it to someone, just like a PPT or PDF.
+
+Made by [INYOUCRA](https://inyoucra.com) · MIT licensed · runs entirely on your machine, nothing is uploaded.
+
+**Install page: <https://lengyangyang.github.io/html-plugin/>**
+
+**Why.** HTML pages (often AI-generated) are great for slides, tables and trackers, but whatever you type into them lives in the browser's `localStorage` / `IndexedDB`, not in the file. Open the file on another computer, in another browser, or send it to a colleague, and the data is gone.
+
+**How to use.**
+1. Drag the "HTML插件" button from the install page to your bookmarks bar (or copy the bookmark code and add it by hand).
+2. Open the HTML you use, click the bookmark, tick the data to keep, then pick **the same file** you have open. The browser downloads a new self-contained file; use that one from now on.
+3. Edit as usual and click "保存" (Save) in the bottom-right corner. In Chrome/Edge the file can be overwritten in place and then autosaves; other browsers download a fresh copy.
+
+**How it works.** The converter writes the page's current storage, its original source and a ~21 KB runtime into the new file. When the file opens, the runtime runs first and serves the embedded data to the page through `localStorage` / `IndexedDB`; Save rebuilds the file from the original source plus the current data. See [docs/FORMAT.md](docs/FORMAT.md).
+
+**Tested** with automated end-to-end runs on Chromium and WebKit. Firefox and mobile browsers are not tested yet.
+
+**Build:** `python3 build.py` (standard library only). **Tests:** Playwright, see above.
